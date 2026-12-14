@@ -27,6 +27,37 @@ def hysteresis(energy: np.ndarray, high_db: float, low_db: float) -> np.ndarray:
     return out
 
 
+def noise_floor(energy: np.ndarray, rise: float = 0.002, fall: float = 0.3) -> np.ndarray:
+    """Step 2b: estimate the background level, frame by frame.
+
+    The floor drops quickly when energy goes below it (a quiet frame is strong
+    evidence of what silence sounds like now) and rises very slowly otherwise
+    (speech is loud but short, so it should barely lift the floor). Each frame
+    the floor moves a fraction of the way toward the current energy:
+    `fall` = 0.3 of the way down, `rise` = 0.002 of the way up.
+    """
+    floor = np.empty_like(energy)
+    current = energy[0]
+    for i, e in enumerate(energy):
+        step = fall if e < current else rise
+        current += step * (e - current)
+        floor[i] = current
+    return floor
+
+
+def adaptive_hysteresis(energy, floor, high_margin_db: float = 20, low_margin_db: float = 10):
+    """Step 2c: hysteresis whose two lines ride on the noise floor."""
+    out = np.zeros(len(energy), dtype=np.int8)
+    in_speech = False
+    for i, (e, f) in enumerate(zip(energy, floor)):
+        if not in_speech and e > f + high_margin_db:
+            in_speech = True
+        elif in_speech and e < f + low_margin_db:
+            in_speech = False
+        out[i] = in_speech
+    return out
+
+
 def hangover(pred: np.ndarray, hang_frames: int) -> np.ndarray:
     """Step 3: after speech stops, keep saying speech for `hang_frames` more frames.
 
