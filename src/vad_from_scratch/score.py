@@ -1,0 +1,29 @@
+"""Grade a VAD's 0/1 frames against the answer key."""
+
+import numpy as np
+
+from vad_from_scratch.audio import FRAME_MS
+
+
+def runs(x: np.ndarray) -> list[tuple[int, int]]:
+    """(start, end) frame indices of every run of 1s, end exclusive."""
+    padded = np.concatenate([[0], x.astype(np.int8), [0]])
+    edges = np.flatnonzero(np.diff(padded))  # where 0->1 or 1->0 happens
+    return list(zip(edges[::2], edges[1::2]))
+
+
+def score(pred: np.ndarray, labels: np.ndarray) -> dict:
+    """Precision, recall, F1 and false alarms per minute."""
+    tp = int(np.sum((pred == 1) & (labels == 1)))  # said speech, was speech
+    fp = int(np.sum((pred == 1) & (labels == 0)))  # said speech, was silence
+    fn = int(np.sum((pred == 0) & (labels == 1)))  # said silence, was speech
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    # A false alarm is one burst of "speech" that lands entirely in real silence:
+    # each burst counts once, however many frames long it is.
+    false_alarms = sum(1 for s, e in runs(pred) if labels[s:e].sum() == 0)
+    minutes = len(labels) * FRAME_MS / 1000 / 60
+    return {"precision": precision, "recall": recall, "f1": f1,
+            "false_alarms_per_min": false_alarms / minutes,
+            "tp": tp, "fp": fp, "fn": fn}
