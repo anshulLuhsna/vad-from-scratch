@@ -1,6 +1,6 @@
 """Chunk 9: every number the video uses, in one file: results.json.
 
-Run:  uv run --directory ~/Desktop/p/vad-from-scratch python scripts/09_results.py \
+Run:  uv run python scripts/09_results.py \
           AUDIO WHISPER_JSON KEY
 """
 

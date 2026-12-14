@@ -3,9 +3,9 @@
 Builds a test clip from one take (each phrase followed by 3 s of room sound),
 switches white noise on halfway, and grades both VADs at several noise levels.
 
-Run:  uv run --directory ~/Desktop/p/vad-from-scratch python scripts/06_adaptive_floor.py \
+Run:  uv run python scripts/06_adaptive_floor.py \
           AUDIO WHISPER_JSON KEY [PLOT_NOISE_DB]
-Then: open ~/Desktop/p/vad-from-scratch/plots/06_adaptive_floor.png
+Then: open plots/06_adaptive_floor.png
 """
 
 import sys

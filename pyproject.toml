@@ -1,7 +1,7 @@
 [project]
 name = "vad-from-scratch"
 version = "0.1.0"
-description = "Add your description here"
+description = "A voice activity detector built from scratch in NumPy, measured frame by frame against a hand-checked answer key."
 authors = [
     { name = "anshulLuhsna", email = "anshulkalbande@gmail.com" }
 ]

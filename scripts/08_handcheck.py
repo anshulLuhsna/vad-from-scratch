@@ -9,7 +9,7 @@
    segment cut exactly at its proposed end. A clipped word means a bad edge.
 3. Writes the proposal to labels/<key>.json. Fix any edge by hand there.
 
-Run:  uv run --directory ~/Desktop/p/vad-from-scratch python scripts/08_handcheck.py \
+Run:  uv run python scripts/08_handcheck.py \
           AUDIO WHISPER_JSON KEY
 """
 
@@ -85,7 +85,7 @@ for i, ((ws, we), (ps, pe)) in enumerate(zip(whisper, proposed)):
 
 out = Path("labels") / f"{Path(key).stem}.json"
 out.parent.mkdir(exist_ok=True)
-out.write_text(json.dumps({"source": audio_path, "key": key,
+out.write_text(json.dumps({"source": Path(audio_path).name, "key": key,
                            "method": "Whisper segments; edges found from a pause+20 dB anchor, widened while energy > pause+6 dB; checked by eye and ear",
                            "segments": proposed}, indent=1))
 print(f"\nwrote {out}")

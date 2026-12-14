@@ -1,8 +1,8 @@
 """Chunk 3: the answer key for one take, drawn under its energy.
 
-Run:  uv run --directory ~/Desktop/p/vad-from-scratch python scripts/03_labels.py \
+Run:  uv run python scripts/03_labels.py \
           AUDIO WHISPER_JSON KEY [START_S END_S]
-Then: open ~/Desktop/p/vad-from-scratch/plots/03_labels.png
+Then: open plots/03_labels.png
 """
 
 import sys

@@ -1,6 +1,6 @@
 """Chunk 7: segments out of the VAD, and how late it starts and stops.
 
-Run:  uv run --directory ~/Desktop/p/vad-from-scratch python scripts/07_segments_latency.py \
+Run:  uv run python scripts/07_segments_latency.py \
           AUDIO WHISPER_JSON KEY
 """
 

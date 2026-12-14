@@ -1,8 +1,8 @@
 """Chunk 5: fix the flicker step by step: hysteresis, hangover, minimum duration.
 
-Run:  uv run --directory ~/Desktop/p/vad-from-scratch python scripts/05_smoothing.py \
+Run:  uv run python scripts/05_smoothing.py \
           AUDIO WHISPER_JSON KEY [HIGH_DB LOW_DB HANG_MS MIN_MS START_S END_S]
-Then: open ~/Desktop/p/vad-from-scratch/plots/05_smoothing.png
+Then: open plots/05_smoothing.png
 """
 
 import sys

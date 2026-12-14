@@ -1,8 +1,8 @@
 """Chunk 4: a fixed energy threshold, graded by the scorer.
 
-Run:  uv run --directory ~/Desktop/p/vad-from-scratch python scripts/04_fixed_threshold.py \
+Run:  uv run python scripts/04_fixed_threshold.py \
           AUDIO WHISPER_JSON KEY [THRESHOLD_DB START_S END_S]
-Then: open ~/Desktop/p/vad-from-scratch/plots/04_fixed_threshold.png
+Then: open plots/04_fixed_threshold.png
 """
 
 import sys
