@@ -15,8 +15,7 @@ import numpy as np
 
 from vad_from_scratch.audio import FRAME_MS, frame, load_audio
 from vad_from_scratch.features import energy_db
-from vad_from_scratch.labels import (load_whisper_words, segments_to_frame_labels,
-                                     words_to_segments)
+from vad_from_scratch.labels import answer_segments, segments_to_frame_labels
 from vad_from_scratch.score import runs, score
 from vad_from_scratch.vad_classic import fixed_threshold, hangover, hysteresis, min_duration
 
@@ -25,7 +24,7 @@ args = [float(a) for a in sys.argv[4:]]
 high, low, hang_ms, min_ms, start_s, end_s = args + [-45, -60, 200, 250, 0, 20][len(args):]
 
 energy = energy_db(frame(load_audio(audio_path)))
-labels = segments_to_frame_labels(words_to_segments(load_whisper_words(json_path, key)),
+labels = segments_to_frame_labels(answer_segments(json_path, key),
                                   len(energy))
 
 # Each step builds on the one before it.

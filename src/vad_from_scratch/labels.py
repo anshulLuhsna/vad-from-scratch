@@ -1,6 +1,7 @@
 """The answer key: word times -> speech segments -> one 0/1 label per 20 ms frame."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 
@@ -36,3 +37,12 @@ def segments_to_frame_labels(segments, n_frames: int) -> np.ndarray:
     for start, end in segments:
         labels[(centres >= start) & (centres < end)] = 1
     return labels
+
+
+def answer_segments(whisper_json: str, key: str) -> list[tuple[float, float]]:
+    """The answer key's segments: hand-checked ones from labels/<take>.json if they
+    exist, otherwise Whisper's word times with the 300 ms merge."""
+    checked = Path(__file__).resolve().parents[2] / "labels" / f"{Path(key).stem}.json"
+    if checked.exists():
+        return [tuple(s) for s in json.loads(checked.read_text())["segments"]]
+    return words_to_segments(load_whisper_words(whisper_json, key))

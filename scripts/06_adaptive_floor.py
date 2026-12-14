@@ -18,7 +18,7 @@ import numpy as np
 
 from vad_from_scratch.audio import FRAME_MS, SAMPLE_RATE, frame, load_audio
 from vad_from_scratch.features import energy_db
-from vad_from_scratch.labels import load_whisper_words, words_to_segments
+from vad_from_scratch.labels import answer_segments
 from vad_from_scratch.score import score
 from vad_from_scratch.testclip import add_white_noise, spaced_clip
 from vad_from_scratch.vad_classic import (adaptive_hysteresis, hangover, hysteresis,
@@ -28,7 +28,7 @@ audio_path, json_path, key = sys.argv[1:4]
 plot_db = float(sys.argv[4]) if len(sys.argv) > 4 else -50.0
 
 samples = load_audio(audio_path)
-segments = [s for s in words_to_segments(load_whisper_words(json_path, key)) if s[1] - s[0] > 0.5]
+segments = [s for s in answer_segments(json_path, key) if s[1] - s[0] > 0.5]
 room = samples[int(8.6 * SAMPLE_RATE): int(9.3 * SAMPLE_RATE)]  # a pause in take 367
 clip, labels = spaced_clip(samples, segments, gap_s=3.0, room=room)
 half_s = len(clip) / SAMPLE_RATE / 2

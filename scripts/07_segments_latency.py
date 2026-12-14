@@ -10,15 +10,14 @@ import numpy as np
 
 from vad_from_scratch.audio import FRAME_MS, frame, load_audio
 from vad_from_scratch.features import energy_db
-from vad_from_scratch.labels import (load_whisper_words, segments_to_frame_labels,
-                                     words_to_segments)
+from vad_from_scratch.labels import answer_segments, segments_to_frame_labels
 from vad_from_scratch.score import score
 from vad_from_scratch.segments import frames_to_segments, latency
 from vad_from_scratch.vad_classic import adaptive_hysteresis, hangover, min_duration, noise_floor
 
 audio_path, json_path, key = sys.argv[1:4]
 energy = energy_db(frame(load_audio(audio_path)))
-true_segments = words_to_segments(load_whisper_words(json_path, key))
+true_segments = answer_segments(json_path, key)
 labels = segments_to_frame_labels(true_segments, len(energy))
 raw = adaptive_hysteresis(energy, noise_floor(energy))
 
