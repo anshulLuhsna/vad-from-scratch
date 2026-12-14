@@ -40,7 +40,7 @@ def finish(pred):  # the same clean-up for both VADs
     return min_duration(hangover(pred, 200 // FRAME_MS), 250 // FRAME_MS)
 
 
-print(f"\n{'noise':>8}  {'VAD':<9} precision  recall    F1")
+print(f"\n{'noise':>8}  {'VAD':<9} precision  recall    F1   false alarms/min")
 for level in [None, -50, -45, -40]:
     noisy = clip if level is None else add_white_noise(clip, half_s, level)
     energy = energy_db(frame(noisy))
@@ -48,7 +48,7 @@ for level in [None, -50, -45, -40]:
                        ("adaptive", adaptive_hysteresis(energy, noise_floor(energy)))]:
         r = score(finish(pred), labels)
         tag = "none" if level is None else f"{level} dB"
-        print(f"{tag:>8}  {name:<9}  {r['precision']:.3f}    {r['recall']:.3f}   {r['f1']:.3f}")
+        print(f"{tag:>8}  {name:<9}  {r['precision']:.3f}    {r['recall']:.3f}   {r['f1']:.3f}   {r['false_alarms_per_min']:6.1f}")
 
 # Plot the switch-on moment at one noise level.
 energy = energy_db(frame(add_white_noise(clip, half_s, plot_db)))

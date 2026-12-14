@@ -4,6 +4,8 @@ import numpy as np
 
 from vad_from_scratch.audio import FRAME_MS
 
+FALSE_ALARM_MS = 300  # wrong "speech" longer than this counts as a false alarm (agreed Dec 14)
+
 
 def runs(x: np.ndarray) -> list[tuple[int, int]]:
     """(start, end) frame indices of every run of 1s, end exclusive."""
@@ -20,9 +22,11 @@ def score(pred: np.ndarray, labels: np.ndarray) -> dict:
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
-    # A false alarm is one burst of "speech" that lands entirely in real silence:
-    # each burst counts once, however many frames long it is.
-    false_alarms = sum(1 for s, e in runs(pred) if labels[s:e].sum() == 0)
+    # A false alarm is one stretch of "speech" on real silence lasting longer than
+    # 300 ms. Shorter stretches are normal segment edges (the hangover tail is
+    # 200 ms); a VAD stuck on through noise is counted once per silent gap.
+    wrong = ((pred == 1) & (labels == 0)).astype(np.int8)
+    false_alarms = sum(1 for s, e in runs(wrong) if (e - s) * FRAME_MS > FALSE_ALARM_MS)
     minutes = len(labels) * FRAME_MS / 1000 / 60
     return {"precision": precision, "recall": recall, "f1": f1,
             "false_alarms_per_min": false_alarms / minutes,
