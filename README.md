@@ -1,6 +1,13 @@
 # vad-from-scratch
 
-A voice activity detector (VAD) built step by step in NumPy, and measured frame by frame against a hand-checked answer key. It's the code behind Day 13 of the *Fundamentals of Voice AI* video series.
+A voice activity detector (VAD) built step by step in NumPy, and measured frame by frame against a hand-checked answer key. It's the code behind two videos in the *Fundamentals of Voice AI* series:
+
+- **Day 13: a classic VAD** from signal processing. The code exactly as the video showed it is tagged `day-13-classic`.
+- **Day 14: a small neural VAD** (log-mel features into a conv + GRU network, in PyTorch), compared with the classic VAD, Silero VAD and WebRTC VAD. It's in progress, under `neural/` folders.
+
+Both use the same 20 ms frames, the same answer key and the same scorer, so their numbers can be compared directly.
+
+## Day 13: the classic VAD
 
 The classic VAD goes:
 
@@ -40,8 +47,19 @@ Plots are written to `plots/`. Each script's docstring lists its arguments.
 
 The audio isn't included, so bring your own recording. `labels/take_367.json` is the hand-checked answer key for the take the numbers in `results.json` came from.
 
+## Day 14: the neural VAD
+
+In progress. Training uses [LibriSpeech](https://openslr.org/12) dev-clean (download it to `data/librispeech/`) with Montreal Forced Aligner word timings from [Zenodo record 2619474](https://zenodo.org/records/2619474) (CC-BY-4.0, by Loren Lugosch), copied to `data/librispeech/alignments/`. `data/` is not in git.
+
+```bash
+uv run python scripts/neural/01_check_alignments.py
+```
+
 ## Layout
 
-- `src/vad_from_scratch/`: the library (audio loading and framing, features, labels, scorer, segments, the classic VAD, the noisy test clip)
-- `scripts/`: one script per step, in the order the video builds them
-- `notes/`: how scoring works, and the results
+- `src/vad_from_scratch/`: shared by both days: audio loading and framing (`audio.py`), labels (`labels.py`), the scorer (`score.py`), segments and latency (`segments.py`)
+  - Day 13 only: `features.py` (energy), `vad_classic.py`, `testclip.py`
+  - `neural/`: Day 14 only
+- `scripts/01`–`09`: Day 13, one script per step, in the order the video builds them
+- `scripts/neural/`: Day 14, numbered from 01
+- `notes/`: Day 13's scoring notes and results; `notes/neural/` will hold Day 14's
