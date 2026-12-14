@@ -4,7 +4,7 @@ import numpy as np
 
 from vad_from_scratch.audio import FRAME_MS
 
-FALSE_ALARM_MS = 300  # wrong "speech" longer than this counts as a false alarm (agreed Dec 14)
+FALSE_ALARM_MS = 300  # wrong "speech" or wrong "silence" longer than this counts as one event (Dec 14)
 
 
 def runs(x: np.ndarray) -> list[tuple[int, int]]:
@@ -27,7 +27,12 @@ def score(pred: np.ndarray, labels: np.ndarray) -> dict:
     # 200 ms); a VAD stuck on through noise is counted once per silent gap.
     wrong = ((pred == 1) & (labels == 0)).astype(np.int8)
     false_alarms = sum(1 for s, e in runs(wrong) if (e - s) * FRAME_MS > FALSE_ALARM_MS)
+    # The mirror image: one stretch of "silence" on real speech lasting longer
+    # than 300 ms is one miss (a word or phrase the agent would never hear).
+    missed = ((pred == 0) & (labels == 1)).astype(np.int8)
+    misses = sum(1 for s, e in runs(missed) if (e - s) * FRAME_MS > FALSE_ALARM_MS)
     minutes = len(labels) * FRAME_MS / 1000 / 60
     return {"precision": precision, "recall": recall, "f1": f1,
             "false_alarms_per_min": false_alarms / minutes,
+            "misses_per_min": misses / minutes,
             "tp": tp, "fp": fp, "fn": fn}

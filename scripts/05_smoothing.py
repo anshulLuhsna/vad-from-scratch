@@ -36,11 +36,11 @@ steps = {
 steps[f"+ hangover {hang_ms:.0f} ms"] = hangover(list(steps.values())[-1], int(hang_ms // FRAME_MS))
 steps[f"+ min {min_ms:.0f} ms"] = min_duration(list(steps.values())[-1], int(min_ms // FRAME_MS))
 
-print(f"{'step':<22} precision  recall    F1   false alarms/min  bursts")
+print(f"{'step':<22} precision  recall    F1   false alarms/min  misses/min  bursts")
 for name, pred in steps.items():
     r = score(pred, labels)
     print(f"{name:<22}  {r['precision']:.3f}    {r['recall']:.3f}   {r['f1']:.3f}"
-          f"      {r['false_alarms_per_min']:5.1f}        {len(runs(pred))}")
+          f"      {r['false_alarms_per_min']:5.1f}       {r['misses_per_min']:5.1f}       {len(runs(pred))}")
 print(f"{'answer key':<22}{'':38}{len(runs(labels))}")
 
 t = (np.arange(len(energy)) + 0.5) * FRAME_MS / 1000

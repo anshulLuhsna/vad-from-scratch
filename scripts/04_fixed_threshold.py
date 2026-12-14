@@ -30,12 +30,12 @@ labels = segments_to_frame_labels(words_to_segments(load_whisper_words(json_path
                                   len(energy))
 
 # Sweep the line from low to high and grade each position.
-print(" threshold  precision  recall    F1    false alarms/min")
+print(" threshold  precision  recall    F1    false alarms/min  misses/min")
 for th in range(-75, -15, 5):
     r = score(fixed_threshold(energy, th), labels)
     mark = "  <-- plotted" if th == threshold else ""
     print(f"  {th:>4} dB    {r['precision']:.3f}    {r['recall']:.3f}   {r['f1']:.3f}"
-          f"   {r['false_alarms_per_min']:6.1f}{mark}")
+          f"   {r['false_alarms_per_min']:6.1f}     {r['misses_per_min']:6.1f}{mark}")
 
 pred = fixed_threshold(energy, threshold)
 t = (np.arange(len(energy)) + 0.5) * FRAME_MS / 1000
