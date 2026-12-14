@@ -1,0 +1,327 @@
+{
+ "take": "take_367.wav",
+ "seconds": 102.06,
+ "frames": 5102,
+ "frame_ms": 20,
+ "speech_fraction": 0.884,
+ "median_energy_db": {
+  "speech": -33.3,
+  "silence": -77.2
+ },
+ "whisper_edge_shift_ms": {
+  "start": [
+   180,
+   -80,
+   420,
+   280,
+   480,
+   280,
+   -160,
+   460,
+   480,
+   540,
+   220,
+   -300,
+   -40,
+   300,
+   140,
+   480
+  ],
+  "end": [
+   100,
+   260,
+   300,
+   320,
+   460,
+   400,
+   220,
+   260,
+   360,
+   220,
+   500,
+   220,
+   140,
+   220,
+   380,
+   -60
+  ]
+ },
+ "whisper_invented_tail": {
+  "text": "watching. Thank you.",
+  "at_s": 101.46
+ },
+ "threshold_sweep": [
+  {
+   "threshold_db": -75,
+   "precision": 0.946,
+   "recall": 0.959,
+   "f1": 0.952,
+   "false_alarms_per_min": 1.764,
+   "misses_per_min": 2.352
+  },
+  {
+   "threshold_db": -70,
+   "precision": 0.978,
+   "recall": 0.91,
+   "f1": 0.943,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 4.116
+  },
+  {
+   "threshold_db": -65,
+   "precision": 0.998,
+   "recall": 0.866,
+   "f1": 0.927,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 5.292
+  },
+  {
+   "threshold_db": -60,
+   "precision": 1.0,
+   "recall": 0.808,
+   "f1": 0.894,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 8.232
+  },
+  {
+   "threshold_db": -55,
+   "precision": 1.0,
+   "recall": 0.76,
+   "f1": 0.864,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 11.172
+  },
+  {
+   "threshold_db": -50,
+   "precision": 1.0,
+   "recall": 0.711,
+   "f1": 0.831,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 12.348
+  },
+  {
+   "threshold_db": -45,
+   "precision": 1.0,
+   "recall": 0.657,
+   "f1": 0.793,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 14.7
+  },
+  {
+   "threshold_db": -40,
+   "precision": 1.0,
+   "recall": 0.603,
+   "f1": 0.753,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 15.876
+  },
+  {
+   "threshold_db": -35,
+   "precision": 1.0,
+   "recall": 0.535,
+   "f1": 0.697,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 17.64
+  },
+  {
+   "threshold_db": -30,
+   "precision": 1.0,
+   "recall": 0.379,
+   "f1": 0.549,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 25.284
+  },
+  {
+   "threshold_db": -25,
+   "precision": 1.0,
+   "recall": 0.046,
+   "f1": 0.088,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 37.632
+  },
+  {
+   "threshold_db": -20,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 9.408
+  }
+ ],
+ "smoothing_steps": [
+  {
+   "step": "fixed -50 dB",
+   "bursts": 222,
+   "precision": 1.0,
+   "recall": 0.711,
+   "f1": 0.831,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 12.348
+  },
+  {
+   "step": "hysteresis -45/-60",
+   "bursts": 126,
+   "precision": 1.0,
+   "recall": 0.779,
+   "f1": 0.876,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 9.996
+  },
+  {
+   "step": "+ hangover 200 ms",
+   "bursts": 37,
+   "precision": 0.989,
+   "recall": 0.917,
+   "f1": 0.952,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 5.292
+  },
+  {
+   "step": "+ min duration 250 ms",
+   "bursts": 37,
+   "precision": 0.989,
+   "recall": 0.917,
+   "f1": 0.952,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 5.292
+  }
+ ],
+ "answer_bursts": 16,
+ "hangover_sweep": [
+  {
+   "hangover_ms": 0,
+   "onset_median_ms": 0,
+   "offset_median_ms": -150,
+   "merged": 0,
+   "precision": 0.995,
+   "recall": 0.82,
+   "f1": 0.899,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 12.348
+  },
+  {
+   "hangover_ms": 100,
+   "onset_median_ms": 0,
+   "offset_median_ms": -50,
+   "merged": 0,
+   "precision": 0.991,
+   "recall": 0.913,
+   "f1": 0.95,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 5.88
+  },
+  {
+   "hangover_ms": 200,
+   "onset_median_ms": 0,
+   "offset_median_ms": 50,
+   "merged": 0,
+   "precision": 0.982,
+   "recall": 0.947,
+   "f1": 0.964,
+   "false_alarms_per_min": 0.588,
+   "misses_per_min": 2.94
+  },
+  {
+   "hangover_ms": 400,
+   "onset_median_ms": 0,
+   "offset_median_ms": 220,
+   "merged": 1,
+   "precision": 0.954,
+   "recall": 0.98,
+   "f1": 0.967,
+   "false_alarms_per_min": 2.94,
+   "misses_per_min": 0.588
+  },
+  {
+   "hangover_ms": 800,
+   "onset_median_ms": 0,
+   "offset_median_ms": 620,
+   "merged": 6,
+   "precision": 0.907,
+   "recall": 0.998,
+   "f1": 0.95,
+   "false_alarms_per_min": 8.232,
+   "misses_per_min": 0.0
+  }
+ ],
+ "floor_catch_up_s": 10.1,
+ "noise_test": {
+  "clip_seconds": 138.2,
+  "speech_fraction": 0.653,
+  "noise_on_at_s": 69.1,
+  "results": [
+   {
+    "noise_db": null,
+    "vad": "fixed",
+    "precision": 0.989,
+    "recall": 0.917,
+    "f1": 0.952,
+    "false_alarms_per_min": 0.0,
+    "misses_per_min": 3.908
+   },
+   {
+    "noise_db": null,
+    "vad": "adaptive",
+    "precision": 0.99,
+    "recall": 0.926,
+    "f1": 0.957,
+    "false_alarms_per_min": 0.0,
+    "misses_per_min": 3.04
+   },
+   {
+    "noise_db": -50,
+    "vad": "fixed",
+    "precision": 0.801,
+    "recall": 0.955,
+    "f1": 0.871,
+    "false_alarms_per_min": 3.04,
+    "misses_per_min": 2.171
+   },
+   {
+    "noise_db": -50,
+    "vad": "adaptive",
+    "precision": 0.931,
+    "recall": 0.894,
+    "f1": 0.912,
+    "false_alarms_per_min": 0.868,
+    "misses_per_min": 3.908
+   },
+   {
+    "noise_db": -45,
+    "vad": "fixed",
+    "precision": 0.783,
+    "recall": 0.955,
+    "f1": 0.86,
+    "false_alarms_per_min": 3.474,
+    "misses_per_min": 2.171
+   },
+   {
+    "noise_db": -45,
+    "vad": "adaptive",
+    "precision": 0.911,
+    "recall": 0.676,
+    "f1": 0.776,
+    "false_alarms_per_min": 0.868,
+    "misses_per_min": 9.553
+   },
+   {
+    "noise_db": -40,
+    "vad": "fixed",
+    "precision": 0.783,
+    "recall": 0.955,
+    "f1": 0.86,
+    "false_alarms_per_min": 3.474,
+    "misses_per_min": 2.171
+   },
+   {
+    "noise_db": -40,
+    "vad": "adaptive",
+    "precision": 0.891,
+    "recall": 0.542,
+    "f1": 0.674,
+    "false_alarms_per_min": 0.868,
+    "misses_per_min": 3.474
+   }
+  ]
+ }
+}
