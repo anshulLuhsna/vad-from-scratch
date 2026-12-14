@@ -10,6 +10,7 @@ dependencies = [
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "torch>=2.15.0",
+    "webrtcvad-wheels>=2.0.14.post1",
 ]
 
 [project.scripts]
