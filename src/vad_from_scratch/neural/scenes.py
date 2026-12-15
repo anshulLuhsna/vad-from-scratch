@@ -37,7 +37,10 @@ FLOOR_DB = (-80.0, -60.0)  # the faint hiss under everything
 
 
 def progress(what: str, done: int, total: int, start: float) -> None:
-    """One line that rewrites itself: what, a bar, done/total, %, elapsed and time left."""
+    """One line that rewrites itself: what, a bar, done/total, %, elapsed and time left.
+    Redrawn only every 5% (and at the end), so logs that keep every redraw stay short."""
+    if done != total and int(20 * done / total) == int(20 * (done - 1) / total):
+        return
     elapsed = time.time() - start
     left = elapsed / done * (total - done)
     bar = "#" * int(30 * done / total)
