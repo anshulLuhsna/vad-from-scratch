@@ -17,8 +17,9 @@ Files (under data/, not in git):
 """
 
 import json
+import os
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -58,7 +59,10 @@ def build_store() -> None:
     recs = training_recordings()
     STORE.parent.mkdir(parents=True, exist_ok=True)
     index, offset, start = [], 0, time.time()
-    with open(STORE.with_suffix(".int16"), "wb") as f, ProcessPoolExecutor() as pool:
+    # Threads, not processes: each decode is an ffmpeg program running on its own,
+    # so threads keep every core busy, and macOS's process start-up (which re-runs
+    # the calling script) can't get in the way.
+    with open(STORE.with_suffix(".int16"), "wb") as f, ThreadPoolExecutor(os.cpu_count()) as pool:
         # map keeps the order, so each recording lands right after the previous one
         for k, ((path, segments), x) in enumerate(zip(recs, pool.map(_decode, [p for p, _ in recs],
                                                                         chunksize=16))):
