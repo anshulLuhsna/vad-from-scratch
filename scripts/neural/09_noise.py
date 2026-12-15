@@ -1,7 +1,8 @@
 """Day 14, step 9: the four VADs on noisy speech. White noise and real noise (DEMAND).
 
-Speech: the 12 raw Day 12 takes (19 min), each run start to finish from a fresh
-start. Backgrounds, each at 20 / 10 / 5 / 0 dB SNR (0 dB = noise as loud as the
+Speech, one set per run, each recording run start to finish from a fresh start:
+  takes: the 12 raw Day 12 takes (19 min, the narrator's voice)
+  libri: LibriSpeech test-clean, 40 new speakers, 2 min each (80 min) Backgrounds, each at 20 / 10 / 5 / 0 dB SNR (0 dB = noise as loud as the
 speech):
   - white noise, made in code
   - real noise from DEMAND (Thiemann, Ito & Vincent 2013, CC BY 4.0), one
@@ -9,12 +10,14 @@ speech):
 None of these sounds were used in training or validation. Every VAD keeps its
 settings from steps 7-8: nothing is re-tuned here.
 
-Run:  uv run python scripts/neural/09_noise.py
-Then: open plots/neural/09_noise.png
-Writes notes/neural/09_noise.json.
+Run:  uv run python scripts/neural/09_noise.py          (takes)
+      uv run python scripts/neural/09_noise.py libri    (40 new speakers)
+Then: open plots/neural/09_noise.png (or 09_noise_libri.png)
+Writes notes/neural/09_noise.json (or 09_noise_libri.json).
 """
 
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -29,16 +32,20 @@ from vad_from_scratch.labels import segments_to_frame_labels
 from vad_from_scratch.score import score
 from vad_from_scratch.segments import frames_to_segments, latency
 from vad_from_scratch.neural.compare import (NAMES, add_background, background_window, demand_places,
-                                             load_vads, test_takes)
+                                             libri_test, load_vads, test_takes)
 from vad_from_scratch.neural.scenes import progress
 
 SNRS = (20, 10, 5, 0)
 
-print("loading the VADs and the Day 12 takes ...", flush=True)
+SPEECH = sys.argv[1] if len(sys.argv) > 1 else "takes"
+assert SPEECH in ("takes", "libri"), "speech set must be 'takes' or 'libri'"
+SUFFIX = "" if SPEECH == "takes" else "_libri"
+
+print(f"loading the VADs and the {SPEECH} recordings ...", flush=True)
 vads = load_vads()
-takes = test_takes(12)
+takes = test_takes(12) if SPEECH == "takes" else libri_test()
 places = demand_places()
-print(f"{len(takes)} takes, {sum(len(x) for _, x, _ in takes) / 16000 / 60:.1f} min; "
+print(f"{len(takes)} recordings, {sum(len(x) for _, x, _ in takes) / 16000 / 60:.1f} min; "
       f"DEMAND places: {', '.join(places)}")
 assert len(places) == 5, "expected 5 DEMAND places in data/demand/<PLACE>/ch01.wav"
 
@@ -103,10 +110,11 @@ for snr in SNRS:
     print(f"  {snr:3d} dB  " + "  ".join(f"{v} F1 {avg[snr][v]['f1']:.3f}" for v in NAMES))
 
 Path("notes/neural").mkdir(parents=True, exist_ok=True)
-Path("notes/neural/09_noise.json").write_text(json.dumps(
-    {"speech": "12 raw Day 12 takes", "snrs_db": SNRS, "places": list(places), "results": results,
+Path(f"notes/neural/09_noise{SUFFIX}.json").write_text(json.dumps(
+    {"speech": "12 raw Day 12 takes" if SPEECH == "takes" else "LibriSpeech test-clean, 40 speakers x 2 min",
+     "snrs_db": SNRS, "places": list(places), "results": results,
      "real_noise_average": {str(s): avg[s] for s in SNRS}}, indent=1))
-print("wrote notes/neural/09_noise.json")
+print(f"wrote notes/neural/09_noise{SUFFIX}.json")
 
 # F1 and false alarms vs SNR, for white noise and the real-noise average.
 clean = results[0]["vads"]
@@ -126,5 +134,7 @@ for col, (title, get) in enumerate([
             ax.set_title(title)
 axes[0, 0].legend()
 fig.tight_layout()
-fig.savefig("plots/neural/09_noise.png", dpi=100)
-print("wrote plots/neural/09_noise.png")
+fig.suptitle(f"speech: {SPEECH}")
+fig.tight_layout()
+fig.savefig(f"plots/neural/09_noise{SUFFIX}.png", dpi=100)
+print(f"wrote plots/neural/09_noise{SUFFIX}.png")

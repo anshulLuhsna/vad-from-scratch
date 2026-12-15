@@ -8,9 +8,15 @@ agreed on Dec 15, and nothing is ever tuned on test audio:
   - silero:  v6.3 as shipped (its own VADIterator rules)
   - webrtc:  mode picked on the validation scenes
 
-Test speech: the 12 Day 12 takes (raw), a day the model never trained or
-validated on. Labels: the edge-fixed Whisper timings, except take 367, which has
-hand-checked labels.
+Test speech, two sets:
+  - "takes": the 12 Day 12 takes (raw), a day the model never trained or
+    validated on. Labels: the edge-fixed Whisper timings, except take 367, which
+    has hand-checked labels.
+  - "libri": LibriSpeech test-clean, 40 speakers never seen in training or
+    validation. Each speaker's first 2 minutes of recordings are played back to
+    back as they are, each file with its own quiet at the start and end, so the
+    pauses between files are real room quiet, not digital silence. Labels: the
+    aligner's word times with the 300 ms merge, as in training.
 """
 
 import json
@@ -20,7 +26,7 @@ import numpy as np
 
 from vad_from_scratch.audio import FRAME_LEN, FRAME_MS, SAMPLE_RATE, frame, load_audio
 from vad_from_scratch.features import energy_db
-from vad_from_scratch.labels import segments_to_frame_labels
+from vad_from_scratch.labels import load_textgrid_words, segments_to_frame_labels, words_to_segments
 from vad_from_scratch.neural import vad_neural, vad_silero, vad_webrtc
 from vad_from_scratch.neural.scenes import db_to_amp, rms_db
 from vad_from_scratch.neural.split import DATA
@@ -84,4 +90,23 @@ def demand_places() -> dict[str, np.ndarray]:
         with wave.open(str(path)) as w:
             assert w.getframerate() == SAMPLE_RATE and w.getnchannels() == 1
             out[path.parent.name] = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+    return out
+
+
+def libri_test(seconds_per_speaker: float = 120.0) -> list[tuple[str, np.ndarray, list]]:
+    """(speaker, samples, speech segments): one recording per test-clean speaker."""
+    audio = DATA / "librispeech" / "LibriSpeech" / "test-clean"
+    timings = DATA / "librispeech" / "alignments" / "test-clean"
+    out = []
+    for spk_dir in sorted(timings.iterdir(), key=lambda p: int(p.name)):
+        parts, words, t = [], [], 0.0
+        for grid in sorted(spk_dir.glob("*/*.TextGrid")):
+            x = load_audio(str(audio / grid.relative_to(timings).with_suffix(".flac")))
+            x = x[: len(x) // FRAME_LEN * FRAME_LEN]  # whole frames, so the joins stay on the grid
+            words += [(s + t, e + t, w) for s, e, w in load_textgrid_words(str(grid))]
+            parts.append(x)
+            t += len(x) / SAMPLE_RATE
+            if t >= seconds_per_speaker:
+                break
+        out.append((spk_dir.name, np.concatenate(parts), words_to_segments(words)))
     return out
