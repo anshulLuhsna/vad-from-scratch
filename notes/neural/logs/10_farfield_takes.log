@@ -1,0 +1,40 @@
+loading the VADs and the takes recordings ...
+thresholds picked on validation: neural 0.45, neural_big 0.5, with rules: 0.7, 0.7
+12 recordings, 19.2 min
+  small room    echo time (RT60) 0.20 s
+  medium room   echo time (RT60) 0.45 s
+  large room    echo time (RT60) 0.61 s
+  lecture hall  echo time (RT60) 0.88 s
+  stone hall    echo time (RT60) 5.40 s
+
+conditions [###############               ] 8/16  50%    45s gone, ~  45s left
+conditions [##############################] 16/16 100%    91s gone, ~   0s left
+
+room          noise           classic            neural        neural_big      neural_rules  neural_big_rules            silero            webrtc
+                        F1    FA/min      F1    FA/min      F1    FA/min      F1    FA/min      F1    FA/min      F1    FA/min      F1    FA/min
+dry               -   0.953      0.47   0.951      0.62   0.952      0.31   0.952      0.26   0.955      0.36   0.938      0.10   0.950      0.83
+small room        -   0.952      1.04   0.949      0.57   0.949      0.52   0.951      0.31   0.953      0.52   0.943      0.10   0.950      0.78
+small room     10dB   0.841      0.31   0.942      0.31   0.945      0.62   0.947      0.21   0.950      0.36   0.938      0.16   0.937      0.57
+small room      5dB   0.677      0.36   0.938      0.16   0.940      0.42   0.943      0.16   0.947      0.26   0.936      0.16   0.931      0.73
+medium room       -   0.951      2.97   0.947      0.36   0.940      0.36   0.948      0.26   0.945      0.26   0.945      0.10   0.952      1.41
+medium room    10dB   0.811      0.26   0.946      0.36   0.947      0.73   0.950      0.36   0.952      0.73   0.941      0.16   0.942      0.62
+medium room     5dB   0.621      0.36   0.942      0.26   0.944      0.62   0.947      0.26   0.950      0.47   0.938      0.16   0.935      0.57
+large room        -   0.948      4.53   0.943      0.52   0.931      0.26   0.944      0.42   0.938      0.21   0.943      0.10   0.952      2.45
+large room     10dB   0.807      0.21   0.947      0.52   0.948      0.78   0.951      0.42   0.952      0.73   0.942      0.10   0.944      0.73
+large room      5dB   0.585      0.26   0.944      0.42   0.946      0.68   0.949      0.26   0.951      0.57   0.939      0.16   0.938      0.57
+lecture hall      -   0.949      3.59   0.943      0.21   0.934      0.16   0.946      0.16   0.941      0.16   0.942      0.10   0.952      2.08
+lecture hall   10dB   0.829      0.21   0.946      0.31   0.947      0.36   0.951      0.36   0.953      0.42   0.941      0.10   0.948      0.62
+lecture hall    5dB   0.597      0.26   0.944      0.31   0.945      0.42   0.950      0.26   0.951      0.36   0.939      0.16   0.943      0.57
+stone hall        -   0.278      1.67   0.891      1.61   0.842      0.47   0.877      1.41   0.822      0.52   0.932      0.89   0.932      9.16
+stone hall     10dB   0.058      0.26   0.917      2.50   0.880      0.89   0.907      1.87   0.866      0.94   0.898      0.62   0.930      9.21
+stone hall      5dB   0.016      0.05   0.916      3.02   0.885      1.20   0.907      1.87   0.872      1.15   0.774      0.21   0.929      9.26
+
+offset median (ms after the person stopped), no noise:
+  dry           classic 60  neural 0  neural_big 0  neural_rules -20  neural_big_rules 20  silero -80  webrtc 60
+  small room    classic 100  neural 40  neural_big 60  neural_rules 20  neural_big_rules 60  silero -60  webrtc 80
+  medium room   classic 200  neural 40  neural_big 60  neural_rules 40  neural_big_rules 40  silero -40  webrtc 100
+  large room    classic 260  neural 40  neural_big 20  neural_rules 20  neural_big_rules 40  silero -60  webrtc 120
+  lecture hall  classic 240  neural 20  neural_big 20  neural_rules 20  neural_big_rules 20  silero -60  webrtc 140
+  stone hall    classic -1900  neural 20  neural_big -60  neural_rules 0  neural_big_rules -120  silero 20  webrtc 420
+wrote notes/neural/10_farfield.json
+wrote plots/neural/10_farfield.png

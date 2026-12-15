@@ -1,0 +1,866 @@
+{
+ "whisper": {
+  "classic": {
+   "precision": 0.781,
+   "recall": 0.331,
+   "f1": 0.465,
+   "false_alarms_per_min": 1.93,
+   "misses_per_min": 16.084,
+   "called_speech_pct": 22.8,
+   "onset_median_ms": 260,
+   "offset_median_ms": -300
+  },
+  "neural": {
+   "precision": 0.998,
+   "recall": 0.255,
+   "f1": 0.407,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 24.448,
+   "called_speech_pct": 13.7,
+   "onset_median_ms": 200,
+   "offset_median_ms": -230
+  },
+  "neural_big": {
+   "precision": 0.997,
+   "recall": 0.458,
+   "f1": 0.628,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 18.014,
+   "called_speech_pct": 24.7,
+   "onset_median_ms": 180,
+   "offset_median_ms": -80
+  },
+  "neural_rules": {
+   "precision": 0.997,
+   "recall": 0.249,
+   "f1": 0.398,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 23.161,
+   "called_speech_pct": 13.4,
+   "onset_median_ms": 280,
+   "offset_median_ms": -400
+  },
+  "neural_big_rules": {
+   "precision": 0.993,
+   "recall": 0.474,
+   "f1": 0.642,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 18.658,
+   "called_speech_pct": 25.6,
+   "onset_median_ms": 240,
+   "offset_median_ms": -80
+  },
+  "silero": {
+   "precision": 0.993,
+   "recall": 0.694,
+   "f1": 0.817,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 9.65,
+   "called_speech_pct": 37.5,
+   "onset_median_ms": 120,
+   "offset_median_ms": -40
+  },
+  "webrtc": {
+   "precision": 0.834,
+   "recall": 0.93,
+   "f1": 0.879,
+   "false_alarms_per_min": 7.077,
+   "misses_per_min": 1.93,
+   "called_speech_pct": 59.8,
+   "onset_median_ms": 0,
+   "offset_median_ms": 40
+  }
+ },
+ "farfield": {
+  "classic": {
+   "precision": 0.877,
+   "recall": 0.829,
+   "f1": 0.852,
+   "false_alarms_per_min": 2.449,
+   "misses_per_min": 4.898,
+   "called_speech_pct": 50.7,
+   "onset_median_ms": 40,
+   "offset_median_ms": 40
+  },
+  "neural": {
+   "precision": 0.963,
+   "recall": 0.973,
+   "f1": 0.968,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 54.2,
+   "onset_median_ms": 0,
+   "offset_median_ms": 60
+  },
+  "neural_big": {
+   "precision": 0.954,
+   "recall": 0.969,
+   "f1": 0.961,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 54.5,
+   "onset_median_ms": 0,
+   "offset_median_ms": 60
+  },
+  "neural_rules": {
+   "precision": 0.957,
+   "recall": 0.976,
+   "f1": 0.966,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 54.7,
+   "onset_median_ms": -20,
+   "offset_median_ms": 40
+  },
+  "neural_big_rules": {
+   "precision": 0.945,
+   "recall": 0.976,
+   "f1": 0.96,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.612,
+   "called_speech_pct": 55.4,
+   "onset_median_ms": -20,
+   "offset_median_ms": 60
+  },
+  "silero": {
+   "precision": 0.982,
+   "recall": 0.953,
+   "f1": 0.968,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.612,
+   "called_speech_pct": 52.0,
+   "onset_median_ms": -20,
+   "offset_median_ms": -20
+  },
+  "webrtc": {
+   "precision": 0.863,
+   "recall": 0.981,
+   "f1": 0.918,
+   "false_alarms_per_min": 4.898,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 60.9,
+   "onset_median_ms": 0,
+   "offset_median_ms": 60
+  }
+ },
+ "room_noise_alone": {
+  "classic": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.981,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 7.3,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "neural": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 0.0,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "neural_big": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 0.2,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "neural_rules": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 0.0,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "neural_big_rules": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 0.0,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "silero": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 0.0,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "webrtc": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 9.317,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 16.5,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  }
+ },
+ "room_music_alone": {
+  "classic": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.994,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 12.5,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "neural": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 25.344,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 47.9,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "neural_big": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 30.81,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 45.3,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "neural_rules": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 24.35,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 42.5,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "neural_big_rules": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 26.835,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 43.0,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "silero": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 0.0,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  },
+  "webrtc": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_min": 6.46,
+   "misses_per_min": 0.0,
+   "called_speech_pct": 98.5,
+   "onset_median_ms": null,
+   "offset_median_ms": null
+  }
+ },
+ "room_noise_20dB": {
+  "classic": {
+   "precision": 0.99,
+   "recall": 0.879,
+   "f1": 0.931,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.296,
+   "called_speech_pct": 76.8,
+   "onset_median_ms": 40,
+   "offset_median_ms": -30
+  },
+  "neural": {
+   "precision": 0.991,
+   "recall": 0.89,
+   "f1": 0.938,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 5.932,
+   "called_speech_pct": 77.8,
+   "onset_median_ms": 20,
+   "offset_median_ms": -60
+  },
+  "neural_big": {
+   "precision": 0.983,
+   "recall": 0.908,
+   "f1": 0.944,
+   "false_alarms_per_min": 0.364,
+   "misses_per_min": 4.423,
+   "called_speech_pct": 80.0,
+   "onset_median_ms": 20,
+   "offset_median_ms": -40
+  },
+  "neural_rules": {
+   "precision": 0.991,
+   "recall": 0.898,
+   "f1": 0.942,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 5.516,
+   "called_speech_pct": 78.5,
+   "onset_median_ms": 0,
+   "offset_median_ms": -80
+  },
+  "neural_big_rules": {
+   "precision": 0.986,
+   "recall": 0.914,
+   "f1": 0.949,
+   "false_alarms_per_min": 0.26,
+   "misses_per_min": 4.995,
+   "called_speech_pct": 80.3,
+   "onset_median_ms": 0,
+   "offset_median_ms": -40
+  },
+  "silero": {
+   "precision": 0.992,
+   "recall": 0.88,
+   "f1": 0.933,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 6.504,
+   "called_speech_pct": 76.8,
+   "onset_median_ms": 0,
+   "offset_median_ms": -100
+  },
+  "webrtc": {
+   "precision": 0.955,
+   "recall": 0.909,
+   "f1": 0.932,
+   "false_alarms_per_min": 2.185,
+   "misses_per_min": 4.475,
+   "called_speech_pct": 82.4,
+   "onset_median_ms": 20,
+   "offset_median_ms": -20
+  }
+ },
+ "room_noise_10dB": {
+  "classic": {
+   "precision": 0.993,
+   "recall": 0.635,
+   "f1": 0.774,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 14.466,
+   "called_speech_pct": 55.3,
+   "onset_median_ms": 80,
+   "offset_median_ms": -160
+  },
+  "neural": {
+   "precision": 0.993,
+   "recall": 0.878,
+   "f1": 0.932,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.296,
+   "called_speech_pct": 76.6,
+   "onset_median_ms": 40,
+   "offset_median_ms": -80
+  },
+  "neural_big": {
+   "precision": 0.989,
+   "recall": 0.889,
+   "f1": 0.936,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 5.099,
+   "called_speech_pct": 77.9,
+   "onset_median_ms": 40,
+   "offset_median_ms": -60
+  },
+  "neural_rules": {
+   "precision": 0.993,
+   "recall": 0.886,
+   "f1": 0.937,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.14,
+   "called_speech_pct": 77.3,
+   "onset_median_ms": 0,
+   "offset_median_ms": -100
+  },
+  "neural_big_rules": {
+   "precision": 0.99,
+   "recall": 0.9,
+   "f1": 0.943,
+   "false_alarms_per_min": 0.26,
+   "misses_per_min": 5.464,
+   "called_speech_pct": 78.8,
+   "onset_median_ms": 0,
+   "offset_median_ms": -60
+  },
+  "silero": {
+   "precision": 0.992,
+   "recall": 0.879,
+   "f1": 0.932,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 6.556,
+   "called_speech_pct": 76.7,
+   "onset_median_ms": 0,
+   "offset_median_ms": -100
+  },
+  "webrtc": {
+   "precision": 0.941,
+   "recall": 0.901,
+   "f1": 0.921,
+   "false_alarms_per_min": 3.33,
+   "misses_per_min": 4.631,
+   "called_speech_pct": 83.0,
+   "onset_median_ms": 20,
+   "offset_median_ms": -20
+  }
+ },
+ "room_noise_5dB": {
+  "classic": {
+   "precision": 0.994,
+   "recall": 0.281,
+   "f1": 0.438,
+   "false_alarms_per_min": 0.052,
+   "misses_per_min": 18.316,
+   "called_speech_pct": 24.5,
+   "onset_median_ms": 140,
+   "offset_median_ms": -820
+  },
+  "neural": {
+   "precision": 0.991,
+   "recall": 0.879,
+   "f1": 0.932,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.14,
+   "called_speech_pct": 76.8,
+   "onset_median_ms": 40,
+   "offset_median_ms": -60
+  },
+  "neural_big": {
+   "precision": 0.99,
+   "recall": 0.882,
+   "f1": 0.933,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 5.516,
+   "called_speech_pct": 77.2,
+   "onset_median_ms": 40,
+   "offset_median_ms": -60
+  },
+  "neural_rules": {
+   "precision": 0.993,
+   "recall": 0.886,
+   "f1": 0.936,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.452,
+   "called_speech_pct": 77.3,
+   "onset_median_ms": 20,
+   "offset_median_ms": -80
+  },
+  "neural_big_rules": {
+   "precision": 0.99,
+   "recall": 0.895,
+   "f1": 0.94,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 5.828,
+   "called_speech_pct": 78.3,
+   "onset_median_ms": 20,
+   "offset_median_ms": -60
+  },
+  "silero": {
+   "precision": 0.989,
+   "recall": 0.878,
+   "f1": 0.93,
+   "false_alarms_per_min": 0.26,
+   "misses_per_min": 6.556,
+   "called_speech_pct": 76.9,
+   "onset_median_ms": 0,
+   "offset_median_ms": -100
+  },
+  "webrtc": {
+   "precision": 0.922,
+   "recall": 0.911,
+   "f1": 0.916,
+   "false_alarms_per_min": 4.839,
+   "misses_per_min": 3.799,
+   "called_speech_pct": 85.6,
+   "onset_median_ms": 20,
+   "offset_median_ms": -20
+  }
+ },
+ "room_noise_0dB": {
+  "classic": {
+   "precision": 0.981,
+   "recall": 0.038,
+   "f1": 0.073,
+   "false_alarms_per_min": 0.052,
+   "misses_per_min": 12.696,
+   "called_speech_pct": 3.4,
+   "onset_median_ms": 550,
+   "offset_median_ms": -2420
+  },
+  "neural": {
+   "precision": 0.987,
+   "recall": 0.878,
+   "f1": 0.929,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 6.192,
+   "called_speech_pct": 77.0,
+   "onset_median_ms": 60,
+   "offset_median_ms": -40
+  },
+  "neural_big": {
+   "precision": 0.989,
+   "recall": 0.874,
+   "f1": 0.928,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 6.452,
+   "called_speech_pct": 76.5,
+   "onset_median_ms": 60,
+   "offset_median_ms": -40
+  },
+  "neural_rules": {
+   "precision": 0.99,
+   "recall": 0.881,
+   "f1": 0.932,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 6.764,
+   "called_speech_pct": 77.0,
+   "onset_median_ms": 20,
+   "offset_median_ms": -60
+  },
+  "neural_big_rules": {
+   "precision": 0.99,
+   "recall": 0.887,
+   "f1": 0.936,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 6.14,
+   "called_speech_pct": 77.6,
+   "onset_median_ms": 20,
+   "offset_median_ms": -60
+  },
+  "silero": {
+   "precision": 0.981,
+   "recall": 0.884,
+   "f1": 0.93,
+   "false_alarms_per_min": 0.676,
+   "misses_per_min": 6.244,
+   "called_speech_pct": 78.0,
+   "onset_median_ms": 0,
+   "offset_median_ms": -80
+  },
+  "webrtc": {
+   "precision": 0.89,
+   "recall": 0.952,
+   "f1": 0.92,
+   "false_alarms_per_min": 7.493,
+   "misses_per_min": 1.405,
+   "called_speech_pct": 92.6,
+   "onset_median_ms": -40,
+   "offset_median_ms": 60
+  }
+ },
+ "room_music_20dB": {
+  "classic": {
+   "precision": 0.992,
+   "recall": 0.865,
+   "f1": 0.924,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.869,
+   "called_speech_pct": 75.5,
+   "onset_median_ms": 40,
+   "offset_median_ms": -40
+  },
+  "neural": {
+   "precision": 0.988,
+   "recall": 0.9,
+   "f1": 0.942,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 5.255,
+   "called_speech_pct": 78.9,
+   "onset_median_ms": 40,
+   "offset_median_ms": -40
+  },
+  "neural_big": {
+   "precision": 0.99,
+   "recall": 0.896,
+   "f1": 0.941,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 5.516,
+   "called_speech_pct": 78.4,
+   "onset_median_ms": 40,
+   "offset_median_ms": -40
+  },
+  "neural_rules": {
+   "precision": 0.988,
+   "recall": 0.906,
+   "f1": 0.945,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 5.36,
+   "called_speech_pct": 79.5,
+   "onset_median_ms": 0,
+   "offset_median_ms": -60
+  },
+  "neural_big_rules": {
+   "precision": 0.989,
+   "recall": 0.91,
+   "f1": 0.948,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 5.203,
+   "called_speech_pct": 79.7,
+   "onset_median_ms": 0,
+   "offset_median_ms": -20
+  },
+  "silero": {
+   "precision": 0.991,
+   "recall": 0.886,
+   "f1": 0.936,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.452,
+   "called_speech_pct": 77.4,
+   "onset_median_ms": 0,
+   "offset_median_ms": -80
+  },
+  "webrtc": {
+   "precision": 0.938,
+   "recall": 0.93,
+   "f1": 0.934,
+   "false_alarms_per_min": 3.538,
+   "misses_per_min": 3.278,
+   "called_speech_pct": 85.8,
+   "onset_median_ms": 0,
+   "offset_median_ms": 20
+  }
+ },
+ "room_music_10dB": {
+  "classic": {
+   "precision": 0.993,
+   "recall": 0.336,
+   "f1": 0.502,
+   "false_alarms_per_min": 0.052,
+   "misses_per_min": 20.189,
+   "called_speech_pct": 29.3,
+   "onset_median_ms": 120,
+   "offset_median_ms": -860
+  },
+  "neural": {
+   "precision": 0.988,
+   "recall": 0.89,
+   "f1": 0.937,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 5.568,
+   "called_speech_pct": 78.1,
+   "onset_median_ms": 40,
+   "offset_median_ms": -40
+  },
+  "neural_big": {
+   "precision": 0.992,
+   "recall": 0.879,
+   "f1": 0.932,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 5.88,
+   "called_speech_pct": 76.7,
+   "onset_median_ms": 40,
+   "offset_median_ms": -40
+  },
+  "neural_rules": {
+   "precision": 0.989,
+   "recall": 0.899,
+   "f1": 0.942,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 5.62,
+   "called_speech_pct": 78.7,
+   "onset_median_ms": 20,
+   "offset_median_ms": -60
+  },
+  "neural_big_rules": {
+   "precision": 0.991,
+   "recall": 0.895,
+   "f1": 0.941,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 5.516,
+   "called_speech_pct": 78.3,
+   "onset_median_ms": 20,
+   "offset_median_ms": -40
+  },
+  "silero": {
+   "precision": 0.99,
+   "recall": 0.886,
+   "f1": 0.935,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.504,
+   "called_speech_pct": 77.5,
+   "onset_median_ms": 0,
+   "offset_median_ms": -80
+  },
+  "webrtc": {
+   "precision": 0.911,
+   "recall": 0.949,
+   "f1": 0.93,
+   "false_alarms_per_min": 6.088,
+   "misses_per_min": 2.133,
+   "called_speech_pct": 90.2,
+   "onset_median_ms": 0,
+   "offset_median_ms": 60
+  }
+ },
+ "room_music_5dB": {
+  "classic": {
+   "precision": 0.988,
+   "recall": 0.061,
+   "f1": 0.115,
+   "false_alarms_per_min": 0.0,
+   "misses_per_min": 12.592,
+   "called_speech_pct": 5.4,
+   "onset_median_ms": 240,
+   "offset_median_ms": -1860
+  },
+  "neural": {
+   "precision": 0.983,
+   "recall": 0.89,
+   "f1": 0.935,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 5.151,
+   "called_speech_pct": 78.4,
+   "onset_median_ms": 40,
+   "offset_median_ms": -40
+  },
+  "neural_big": {
+   "precision": 0.991,
+   "recall": 0.867,
+   "f1": 0.925,
+   "false_alarms_per_min": 0.104,
+   "misses_per_min": 6.348,
+   "called_speech_pct": 75.8,
+   "onset_median_ms": 60,
+   "offset_median_ms": -60
+  },
+  "neural_rules": {
+   "precision": 0.986,
+   "recall": 0.898,
+   "f1": 0.94,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 5.36,
+   "called_speech_pct": 78.9,
+   "onset_median_ms": 20,
+   "offset_median_ms": -40
+  },
+  "neural_big_rules": {
+   "precision": 0.991,
+   "recall": 0.886,
+   "f1": 0.935,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 5.828,
+   "called_speech_pct": 77.4,
+   "onset_median_ms": 20,
+   "offset_median_ms": -60
+  },
+  "silero": {
+   "precision": 0.984,
+   "recall": 0.89,
+   "f1": 0.935,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 6.348,
+   "called_speech_pct": 78.3,
+   "onset_median_ms": 0,
+   "offset_median_ms": -60
+  },
+  "webrtc": {
+   "precision": 0.882,
+   "recall": 0.981,
+   "f1": 0.929,
+   "false_alarms_per_min": 9.106,
+   "misses_per_min": 0.572,
+   "called_speech_pct": 96.3,
+   "onset_median_ms": -120,
+   "offset_median_ms": 220
+  }
+ },
+ "room_music_0dB": {
+  "classic": {
+   "precision": 0.953,
+   "recall": 0.012,
+   "f1": 0.024,
+   "false_alarms_per_min": 0.052,
+   "misses_per_min": 10.771,
+   "called_speech_pct": 1.1,
+   "onset_median_ms": 30,
+   "offset_median_ms": -3710
+  },
+  "neural": {
+   "precision": 0.974,
+   "recall": 0.893,
+   "f1": 0.932,
+   "false_alarms_per_min": 0.208,
+   "misses_per_min": 4.683,
+   "called_speech_pct": 79.4,
+   "onset_median_ms": 40,
+   "offset_median_ms": -20
+  },
+  "neural_big": {
+   "precision": 0.986,
+   "recall": 0.857,
+   "f1": 0.917,
+   "false_alarms_per_min": 0.052,
+   "misses_per_min": 6.4,
+   "called_speech_pct": 75.3,
+   "onset_median_ms": 60,
+   "offset_median_ms": -60
+  },
+  "neural_rules": {
+   "precision": 0.976,
+   "recall": 0.901,
+   "f1": 0.937,
+   "false_alarms_per_min": 0.416,
+   "misses_per_min": 5.308,
+   "called_speech_pct": 79.9,
+   "onset_median_ms": 20,
+   "offset_median_ms": -40
+  },
+  "neural_big_rules": {
+   "precision": 0.985,
+   "recall": 0.876,
+   "f1": 0.927,
+   "false_alarms_per_min": 0.156,
+   "misses_per_min": 6.4,
+   "called_speech_pct": 77.0,
+   "onset_median_ms": 40,
+   "offset_median_ms": -60
+  },
+  "silero": {
+   "precision": 0.976,
+   "recall": 0.896,
+   "f1": 0.934,
+   "false_alarms_per_min": 0.52,
+   "misses_per_min": 5.984,
+   "called_speech_pct": 79.4,
+   "onset_median_ms": 0,
+   "offset_median_ms": -40
+  },
+  "webrtc": {
+   "precision": 0.869,
+   "recall": 0.997,
+   "f1": 0.928,
+   "false_alarms_per_min": 9.939,
+   "misses_per_min": 0.104,
+   "called_speech_pct": 99.4,
+   "onset_median_ms": -190,
+   "offset_median_ms": 380
+  }
+ }
+}

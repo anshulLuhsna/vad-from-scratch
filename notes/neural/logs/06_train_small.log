@@ -1,0 +1,34 @@
+loading the whole Day 13 takes for the drift check ...
+model 'small': 18,833 weights
+before training: val loss 0.677, val F1 0.834, whole-take F1 0.925
+
+pass  1: train loss 0.412 | val loss 0.277 | val F1 0.919 | whole-take F1 0.933  <- best so far, saved
+
+pass  2: train loss 0.276 | val loss 0.216 | val F1 0.941 | whole-take F1 0.935  <- best so far, saved
+
+pass  3: train loss 0.238 | val loss 0.193 | val F1 0.947 | whole-take F1 0.954  <- best so far, saved
+
+pass  4: train loss 0.224 | val loss 0.185 | val F1 0.948 | whole-take F1 0.947
+
+pass  5: train loss 0.215 | val loss 0.176 | val F1 0.951 | whole-take F1 0.956  <- best so far, saved
+
+pass  6: train loss 0.207 | val loss 0.182 | val F1 0.948 | whole-take F1 0.952
+
+pass  7: train loss 0.204 | val loss 0.166 | val F1 0.954 | whole-take F1 0.958  <- best so far, saved
+
+pass  8: train loss 0.199 | val loss 0.172 | val F1 0.953 | whole-take F1 0.957
+
+pass  9: train loss 0.196 | val loss 0.163 | val F1 0.955 | whole-take F1 0.959  <- best so far, saved
+
+pass 10: train loss 0.194 | val loss 0.160 | val F1 0.956 | whole-take F1 0.958
+
+pass 11: train loss 0.190 | val loss 0.161 | val F1 0.956 | whole-take F1 0.962  <- best so far, saved
+
+pass 12: train loss 0.190 | val loss 0.157 | val F1 0.956 | whole-take F1 0.961
+
+pass 13: train loss 0.187 | val loss 0.155 | val F1 0.957 | whole-take F1 0.962  <- best so far, saved
+
+pass 14: train loss 0.186 | val loss 0.161 | val F1 0.955 | whole-take F1 0.959
+
+pass 15: train loss 0.185 | val loss 0.155 | val F1 0.957 | whole-take F1 0.962
+wrote plots/neural/06_training.png

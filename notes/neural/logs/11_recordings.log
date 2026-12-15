@@ -1,0 +1,15 @@
+loading the VADs ...
+thresholds picked on validation: neural 0.45, neural_big 0.5, with rules: 0.7, 0.7
+whisper:  classic F1 0.465 (P 0.78 R 0.33)  neural F1 0.407 (P 1.00 R 0.26)  neural_big F1 0.628 (P 1.00 R 0.46)  neural_rules F1 0.398 (P 1.00 R 0.25)  neural_big_rules F1 0.642 (P 0.99 R 0.47)  silero F1 0.817 (P 0.99 R 0.69)  webrtc F1 0.879 (P 0.83 R 0.93)
+farfield:  classic F1 0.852 (P 0.88 R 0.83)  neural F1 0.968 (P 0.96 R 0.97)  neural_big F1 0.961 (P 0.95 R 0.97)  neural_rules F1 0.966 (P 0.96 R 0.98)  neural_big_rules F1 0.960 (P 0.94 R 0.98)  silero F1 0.968 (P 0.98 R 0.95)  webrtc F1 0.918 (P 0.86 R 0.98)
+room_noise alone (% of time called speech, false alarms/min):  classic 7.3% 1.0  neural 0.0% 0.0  neural_big 0.2% 0.0  neural_rules 0.0% 0.0  neural_big_rules 0.0% 0.0  silero 0.0% 0.0  webrtc 16.5% 9.3
+room_music alone (% of time called speech, false alarms/min):  classic 12.5% 1.0  neural 47.9% 25.3  neural_big 45.3% 30.8  neural_rules 42.5% 24.4  neural_big_rules 43.0% 26.8  silero 0.0% 0.0  webrtc 98.5% 6.5
+room_noise 20 dB:  classic 0.931/0.10  neural 0.938/0.21  neural_big 0.944/0.36  neural_rules 0.942/0.10  neural_big_rules 0.949/0.26  silero 0.933/0.21  webrtc 0.932/2.19
+room_noise 10 dB:  classic 0.774/0.10  neural 0.932/0.10  neural_big 0.936/0.21  neural_rules 0.937/0.10  neural_big_rules 0.943/0.26  silero 0.932/0.21  webrtc 0.921/3.33
+room_noise  5 dB:  classic 0.438/0.05  neural 0.932/0.10  neural_big 0.933/0.16  neural_rules 0.936/0.10  neural_big_rules 0.940/0.21  silero 0.930/0.26  webrtc 0.916/4.84
+room_noise  0 dB:  classic 0.073/0.05  neural 0.929/0.16  neural_big 0.928/0.21  neural_rules 0.932/0.16  neural_big_rules 0.936/0.21  silero 0.930/0.68  webrtc 0.920/7.49
+room_music 20 dB:  classic 0.924/0.10  neural 0.942/0.16  neural_big 0.941/0.10  neural_rules 0.945/0.16  neural_big_rules 0.948/0.16  silero 0.936/0.10  webrtc 0.934/3.54
+room_music 10 dB:  classic 0.502/0.05  neural 0.937/0.10  neural_big 0.932/0.10  neural_rules 0.942/0.16  neural_big_rules 0.941/0.16  silero 0.935/0.10  webrtc 0.930/6.09
+room_music  5 dB:  classic 0.115/0.00  neural 0.935/0.10  neural_big 0.925/0.10  neural_rules 0.940/0.16  neural_big_rules 0.935/0.21  silero 0.935/0.16  webrtc 0.929/9.11
+room_music  0 dB:  classic 0.024/0.05  neural 0.932/0.21  neural_big 0.917/0.05  neural_rules 0.937/0.42  neural_big_rules 0.927/0.16  silero 0.934/0.52  webrtc 0.928/9.94
+wrote notes/neural/11_recordings.json

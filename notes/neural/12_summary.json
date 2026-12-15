@@ -1,0 +1,74 @@
+{
+ "clean, new voices": {
+  "classic": 0.951,
+  "webrtc": 0.958,
+  "silero": 0.974,
+  "neural_rules": 0.973
+ },
+ "clean, his voice": {
+  "classic": 0.953,
+  "webrtc": 0.95,
+  "silero": 0.938,
+  "neural_rules": 0.952
+ },
+ "real noise 10 dB, new voices": {
+  "classic": 0.644,
+  "webrtc": 0.953,
+  "silero": 0.972,
+  "neural_rules": 0.967
+ },
+ "real noise 0 dB, new voices": {
+  "classic": 0.143,
+  "webrtc": 0.941,
+  "silero": 0.963,
+  "neural_rules": 0.953
+ },
+ "real noise 0 dB, his voice": {
+  "classic": 0.144,
+  "webrtc": 0.918,
+  "silero": 0.931,
+  "neural_rules": 0.935
+ },
+ "white noise 0 dB, new voices": {
+  "classic": 0.0,
+  "webrtc": 0.927,
+  "silero": 0.955,
+  "neural_rules": 0.96
+ },
+ "large room echo, new voices": {
+  "classic": 0.944,
+  "webrtc": 0.954,
+  "silero": 0.971,
+  "neural_rules": 0.954
+ },
+ "large room echo, his voice": {
+  "classic": 0.948,
+  "webrtc": 0.952,
+  "silero": 0.943,
+  "neural_rules": 0.944
+ },
+ "his room, 3 m away": {
+  "classic": 0.852,
+  "webrtc": 0.918,
+  "silero": 0.968,
+  "neural_rules": 0.966
+ },
+ "his room, whispered": {
+  "classic": 0.465,
+  "webrtc": 0.879,
+  "silero": 0.817,
+  "neural_rules": 0.398
+ },
+ "music alone": {
+  "classic": 12.5,
+  "webrtc": 98.5,
+  "silero": 0.0,
+  "neural_rules": 42.5
+ },
+ "room noise alone": {
+  "classic": 7.3,
+  "webrtc": 16.5,
+  "silero": 0.0,
+  "neural_rules": 0.0
+ }
+}

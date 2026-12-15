@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 plots/
 data/
+.DS_Store
+# Silero's own model file: download it from github.com/snakers4/silero-vad (tag v6.3, MIT)
+models/silero_vad.onnx

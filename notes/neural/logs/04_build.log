@@ -1,0 +1,45 @@
+
+train: loading recordings [#                             ] 7/138   5%     0s gone, ~   6s left
+train: loading recordings [###                           ] 14/138  10%     1s gone, ~   6s left
+train: loading recordings [####                          ] 21/138  15%     1s gone, ~   6s left
+train: loading recordings [######                        ] 28/138  20%     1s gone, ~   5s left
+train: loading recordings [#######                       ] 35/138  25%     2s gone, ~   5s left
+train: loading recordings [#########                     ] 42/138  30%     2s gone, ~   5s left
+train: loading recordings [##########                    ] 49/138  36%     2s gone, ~   4s left
+train: loading recordings [############                  ] 56/138  41%     3s gone, ~   4s left
+train: loading recordings [#############                 ] 63/138  46%     3s gone, ~   4s left
+train: loading recordings [###############               ] 69/138  50%     3s gone, ~   3s left
+train: loading recordings [################              ] 76/138  55%     4s gone, ~   3s left
+train: loading recordings [##################            ] 83/138  60%     4s gone, ~   3s left
+train: loading recordings [###################           ] 90/138  65%     4s gone, ~   2s left
+train: loading recordings [#####################         ] 97/138  70%     5s gone, ~   2s left
+train: loading recordings [######################        ] 104/138  75%     6s gone, ~   2s left
+train: loading recordings [########################      ] 111/138  80%     7s gone, ~   2s left
+train: loading recordings [#########################     ] 118/138  86%     7s gone, ~   1s left
+train: loading recordings [###########################   ] 125/138  91%     8s gone, ~   1s left
+train: loading recordings [############################  ] 132/138  96%     9s gone, ~   0s left
+train: loading recordings [##############################] 138/138 100%     9s gone, ~   0s left
+
+train: building scenes [#                             ] 240/4800   5%     2s gone, ~  45s left
+train: building scenes [###                           ] 480/4800  10%     5s gone, ~  42s left
+train: building scenes [####                          ] 720/4800  15%     7s gone, ~  39s left
+train: building scenes [######                        ] 960/4800  20%     9s gone, ~  37s left
+train: building scenes [#######                       ] 1200/4800  25%    12s gone, ~  35s left
+train: building scenes [#########                     ] 1440/4800  30%    14s gone, ~  34s left
+train: building scenes [##########                    ] 1680/4800  35%    17s gone, ~  31s left
+train: building scenes [############                  ] 1920/4800  40%    19s gone, ~  29s left
+train: building scenes [#############                 ] 2160/4800  45%    22s gone, ~  27s left
+train: building scenes [###############               ] 2400/4800  50%    24s gone, ~  24s left
+train: building scenes [################              ] 2640/4800  55%    27s gone, ~  22s left
+train: building scenes [##################            ] 2880/4800  60%    29s gone, ~  19s left
+train: building scenes [###################           ] 3120/4800  65%    31s gone, ~  17s left
+train: building scenes [#####################         ] 3360/4800  70%    34s gone, ~  15s left
+train: building scenes [######################        ] 3600/4800  75%    36s gone, ~  12s left
+train: building scenes [########################      ] 3840/4800  80%    39s gone, ~  10s left
+train: building scenes [#########################     ] 4080/4800  85%    41s gone, ~   7s left
+train: building scenes [###########################   ] 4320/4800  90%    44s gone, ~   5s left
+train: building scenes [############################  ] 4560/4800  95%    46s gone, ~   2s left
+train: building scenes [##############################] 4800/4800 100%    49s gone, ~   0s left
+train: saving data/scenes/train.npz ...
+train: mel (4800, 2999, 40), labels (4800, 1500), 70% of frames speech, 40.0 h, 1160 MB; backgrounds {'white': 952, 'music': 1427, 'noise': 1443, 'clean': 978}
+val: keeping data/scenes/val.npz (the same validation set every model is picked on)

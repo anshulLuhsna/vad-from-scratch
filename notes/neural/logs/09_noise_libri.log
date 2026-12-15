@@ -1,0 +1,44 @@
+loading the VADs and the libri recordings ...
+40 recordings, 83.3 min; DEMAND places: DKITCHEN, OOFFICE, PCAFETER, STRAFFIC, TCAR
+
+conditions [######                        ] 5/25  20%    89s gone, ~ 354s left
+conditions [############                  ] 10/25  40%   176s gone, ~ 264s left
+conditions [##################            ] 15/25  60%   263s gone, ~ 176s left
+conditions [########################      ] 20/25  80%   352s gone, ~  88s left
+conditions [##############################] 25/25 100%   441s gone, ~   0s left
+
+background  SNR         classic          neural      neural_big          silero          webrtc
+                    F1  FA/min      F1  FA/min      F1  FA/min      F1  FA/min      F1  FA/min
+clean         -   0.951    1.17   0.965    0.26   0.965    0.22   0.974    1.14   0.958    3.75
+white        20   0.798    0.00   0.961    0.54   0.963    0.29   0.974    0.19   0.956    0.04
+white        10   0.076    0.00   0.959    0.41   0.960    0.20   0.970    0.01   0.935    1.23
+white         5   0.002    0.00   0.957    0.40   0.956    0.16   0.966    0.01   0.927    9.74
+white         0   0.000    0.00   0.952    0.48   0.950    0.16   0.955    0.00   0.927   13.23
+DKITCHEN     20   0.928    0.08   0.963    0.24   0.964    0.13   0.974    0.79   0.959    2.05
+DKITCHEN     10   0.722    0.11   0.960    0.31   0.961    0.22   0.973    0.55   0.957    1.26
+DKITCHEN      5   0.425    0.13   0.958    0.24   0.959    0.29   0.972    0.35   0.954    1.13
+DKITCHEN      0   0.139    0.17   0.955    0.32   0.956    0.35   0.969    0.32   0.946    1.08
+OOFFICE      20   0.937    0.11   0.965    0.10   0.965    0.05   0.974    1.06   0.959    2.60
+OOFFICE      10   0.799    0.05   0.963    0.01   0.963    0.04   0.974    0.91   0.958    1.74
+OOFFICE       5   0.569    0.05   0.960    0.00   0.961    0.01   0.973    0.78   0.957    1.43
+OOFFICE       0   0.291    0.11   0.957    0.04   0.958    0.06   0.973    0.54   0.954    1.21
+PCAFETER     20   0.886    0.01   0.961    0.20   0.960    0.29   0.973    0.67   0.954    2.31
+PCAFETER     10   0.373    0.01   0.953    0.41   0.954    0.40   0.964    1.89   0.943    4.30
+PCAFETER      5   0.075    0.01   0.945    1.26   0.946    1.18   0.952    5.04   0.933    8.49
+PCAFETER      0   0.009    0.01   0.930    3.34   0.933    3.25   0.937    9.64   0.928   11.59
+STRAFFIC     20   0.902    0.01   0.963    0.06   0.963    0.11   0.974    0.66   0.960    1.66
+STRAFFIC     10   0.572    0.00   0.958    0.04   0.959    0.11   0.973    0.40   0.950    2.35
+STRAFFIC      5   0.242    0.01   0.952    0.11   0.954    0.13   0.971    0.25   0.939    5.21
+STRAFFIC      0   0.043    0.00   0.942    0.36   0.947    0.41   0.965    0.25   0.929   10.21
+TCAR         20   0.930    0.16   0.965    0.10   0.964    0.07   0.974    1.23   0.959    3.23
+TCAR         10   0.752    0.29   0.963    0.05   0.963    0.05   0.974    1.28   0.959    2.93
+TCAR          5   0.487    0.37   0.962    0.04   0.962    0.01   0.973    1.26   0.959    2.83
+TCAR          0   0.235    0.47   0.960    0.01   0.960    0.01   0.973    1.21   0.949    5.09
+
+real noise, average of the 5 places:
+   20 dB  classic F1 0.917  neural F1 0.963  neural_big F1 0.963  silero F1 0.974  webrtc F1 0.958
+   10 dB  classic F1 0.644  neural F1 0.959  neural_big F1 0.960  silero F1 0.972  webrtc F1 0.953
+    5 dB  classic F1 0.360  neural F1 0.955  neural_big F1 0.956  silero F1 0.968  webrtc F1 0.948
+    0 dB  classic F1 0.143  neural F1 0.949  neural_big F1 0.951  silero F1 0.963  webrtc F1 0.941
+wrote notes/neural/09_noise_libri.json
+wrote plots/neural/09_noise_libri.png

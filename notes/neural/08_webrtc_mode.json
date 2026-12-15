@@ -1,0 +1,25 @@
+{
+ "picked_mode": 1,
+ "validation": {
+  "0": {
+   "precision": 0.822,
+   "recall": 0.969,
+   "f1": 0.889
+  },
+  "1": {
+   "precision": 0.832,
+   "recall": 0.961,
+   "f1": 0.892
+  },
+  "2": {
+   "precision": 0.852,
+   "recall": 0.933,
+   "f1": 0.891
+  },
+  "3": {
+   "precision": 0.878,
+   "recall": 0.883,
+   "f1": 0.881
+  }
+ }
+}
