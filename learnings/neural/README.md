@@ -12,3 +12,4 @@ numbers, and what we changed. Numbers come from `notes/neural/` and the logs.
 7. [Compare models, not post-processing](07-compare-models-not-rules.md)
 8. [Fair tuning: decide on validation, never on test](08-fair-tuning.md)
 9. [Engineering: data bigger than memory, and macOS processes](09-engineering.md)
+10. [Echo is the next gap](10-echo-is-the-next-gap.md)
