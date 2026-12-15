@@ -10,6 +10,15 @@ P(speech) of the 32 ms chunk its last sample falls in, so the frame's sound has
 been heard. That chunk can run up to 12 ms past the frame's end: a tiny peek
 ahead, never more than one chunk.
 
+"As shipped" (agreed Dec 15): on/off decisions use Silero's own live rules,
+copied from its VADIterator (utils_vad.py, v6.3), with its defaults:
+  - switch on when P >= 0.5; switch off only when P < 0.35
+  - wait 100 ms of silence before ending a segment
+  - pad each segment by 30 ms: the start is moved 30 ms (+ one chunk) back,
+    never into the previous segment; the end is moved 30 ms later
+VADIterator is the streaming version. The offline get_speech_timestamps also
+drops segments under 250 ms, which needs to know the future, so it isn't used.
+
 Model file: models/silero_vad.onnx, from
 github.com/snakers4/silero-vad, tag v6.3, src/silero_vad/data/silero_vad.onnx (MIT).
 """
@@ -20,9 +29,14 @@ import numpy as np
 import onnxruntime as ort
 
 from vad_from_scratch.audio import FRAME_LEN, SAMPLE_RATE
+from vad_from_scratch.labels import segments_to_frame_labels
 
 CHUNK = 512  # samples per Silero decision at 16 kHz (32 ms)
 CONTEXT = 64  # samples of the previous chunk Silero gets in front of each chunk
+THRESHOLD = 0.5  # Silero's defaults, as shipped
+NEG_THRESHOLD = THRESHOLD - 0.15
+MIN_SILENCE = 100 * SAMPLE_RATE // 1000  # samples
+PAD = 30 * SAMPLE_RATE // 1000  # samples
 
 
 def load_model(path: str | Path = "models/silero_vad.onnx") -> ort.InferenceSession:
@@ -54,3 +68,32 @@ def probabilities(session: ort.InferenceSession, samples: np.ndarray) -> np.ndar
     n = len(samples) // FRAME_LEN
     last_sample = (np.arange(n) + 1) * FRAME_LEN - 1
     return chunks[last_sample // CHUNK]
+
+
+def as_shipped(chunks: np.ndarray, n_samples: int) -> list[tuple[float, float]]:
+    """Silero's VADIterator rules on the chunk probabilities: (start_s, end_s) segments."""
+    segments, triggered, temp_end, last_end, start = [], False, 0, 0, 0
+    for j, p in enumerate(chunks):
+        current = (j + 1) * CHUNK  # samples heard so far, as VADIterator counts
+        if p >= THRESHOLD and temp_end:
+            temp_end = 0
+        if p >= THRESHOLD and not triggered:
+            triggered = True
+            start = max(last_end, current - PAD - CHUNK)
+            continue
+        if p < NEG_THRESHOLD and triggered:
+            if not temp_end:
+                temp_end = current
+            if current - temp_end >= MIN_SILENCE:
+                end = temp_end + PAD - CHUNK
+                segments.append((start, end))
+                triggered, temp_end, last_end = False, 0, end
+    if triggered:  # still talking when the audio ends
+        segments.append((start, n_samples))
+    return [(a / SAMPLE_RATE, b / SAMPLE_RATE) for a, b in segments]
+
+
+def decisions(session: ort.InferenceSession, samples: np.ndarray) -> np.ndarray:
+    """Silero as shipped: 0/1 for every 20 ms frame."""
+    segments = as_shipped(chunk_probabilities(session, samples), len(samples))
+    return segments_to_frame_labels(segments, len(samples) // FRAME_LEN)
