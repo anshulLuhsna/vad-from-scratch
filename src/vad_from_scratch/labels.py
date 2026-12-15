@@ -1,6 +1,7 @@
 """The answer key: word times -> speech segments -> one 0/1 label per 20 ms frame."""
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,17 @@ def load_whisper_words(json_path: str, key: str) -> list[tuple[float, float, str
     with open(json_path) as f:
         take = json.load(f)[key]
     return [(float(s), float(e), w.strip()) for s, e, w in take["words"]]
+
+
+def load_textgrid_words(path: str) -> list[tuple[float, float, str]]:
+    """Read the "words" tier of a Montreal Forced Aligner TextGrid (LibriSpeech
+    timings): a list of (start_s, end_s, word). Silences are empty text; skip them."""
+    text = Path(path).read_text()
+    # A TextGrid lists tiers one after another: words first, then phones.
+    # Keep only the words tier, then pull out every interval in it.
+    words_tier = text.split('name = "words"')[1].split('name = "phones"')[0]
+    intervals = re.findall(r'xmin = ([\d.]+)\s+xmax = ([\d.]+)\s+text = "([^"]*)"', words_tier)
+    return [(float(s), float(e), w) for s, e, w in intervals if w]
 
 
 def words_to_segments(words, merge_gap_s: float = MERGE_GAP_S) -> list[tuple[float, float]]:
