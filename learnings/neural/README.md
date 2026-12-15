@@ -13,3 +13,4 @@ numbers, and what we changed. Numbers come from `notes/neural/` and the logs.
 8. [Fair tuning: decide on validation, never on test](08-fair-tuning.md)
 9. [Engineering: data bigger than memory, and macOS processes](09-engineering.md)
 10. [Echo is the next gap](10-echo-is-the-next-gap.md)
+11. [Music fools it, whispers slip past it](11-music-and-whispers.md)
