@@ -1,4 +1,4 @@
-"""Training scenes: 8 s of speech clips, real gaps and background, with 0/1 labels.
+"""Training scenes: 30 s of speech clips, real gaps and background, with 0/1 labels.
 
 The model only learns what these scenes show it (lesson 4), so every setting
 here is a choice about what it learns:
@@ -22,7 +22,8 @@ from vad_from_scratch.audio import SAMPLE_RATE, load_audio
 from vad_from_scratch.labels import segments_to_frame_labels, words_to_segments
 from vad_from_scratch.neural.split import DATA, recordings
 
-SCENE_S = 8.0  # 400 frames of 20 ms
+SCENE_S = 30.0  # 1,500 frames of 20 ms. Was 8 s: the model drifted on longer recordings,
+#   and a background that lasts 30 s is closer to a real room than one that changes every 8 s
 OWN_SHARE = 1 / 3  # share of clips taken from the narrator's takes
 GAP_S = (0.2, 3.0)  # silence between clips
 EDGE_S = (0.0, 1.0)  # silence before the first clip
@@ -153,8 +154,8 @@ class SceneMaker:
 
 
 def build(subset: str, n: int, seed: int, out: Path) -> None:
-    """Make n scenes once and save what training needs: log-mel (n, 799, 40) as
-    float16, labels (n, 400) as int8, and each scene's info. The audio itself is
+    """Make n scenes once and save what training needs: log-mel (n, 2999, 40) as
+    float16, labels (n, 1500) as int8, and each scene's info. The audio itself is
     not saved: training never needs it, and it would be 6x bigger."""
     from vad_from_scratch.neural.logmel import log_mel  # here, not at the top: only build() needs it
 

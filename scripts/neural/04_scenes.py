@@ -1,6 +1,6 @@
 """Day 14, step 4: build a few training scenes and check them by eye and ear.
 
-Builds 5 train scenes (fixed seed) and saves, for each one:
+Builds 5 train scenes (30 s each) (fixed seed) and saves, for each one:
   - a picture: waveform, log-mel, and the 0/1 label strip underneath
   - plots/neural/04_scene_N.wav to listen to: the label strip should be "on"
     exactly while someone is speaking, and "off" in the gaps, even with music.
@@ -8,7 +8,7 @@ Builds 5 train scenes (fixed seed) and saves, for each one:
 Loading every train recording takes a minute or two (about 2,000 files).
 
 Run:  uv run python scripts/neural/04_scenes.py           (5 scenes to check)
-      uv run python scripts/neural/04_scenes.py --build   (the full set: 6,000 train + 600
+      uv run python scripts/neural/04_scenes.py --build   (the full set: 1,600 train + 160
                                                            validation, saved to data/scenes/)
 """
 
@@ -30,7 +30,7 @@ from vad_from_scratch.neural.scenes import SCENE_S, SceneMaker, build
 
 if "--build" in sys.argv:
     # Different seeds for train and validation, so their scenes are different draws.
-    for subset, n, seed in (("train", 6000, 1), ("val", 600, 2)):
+    for subset, n, seed in (("train", 1600, 1), ("val", 160, 2)):
         out = Path(f"data/scenes/{subset}.npz")
         build(subset, n, seed, out)
         d = np.load(out)

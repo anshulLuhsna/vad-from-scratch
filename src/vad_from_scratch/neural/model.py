@@ -40,15 +40,30 @@ class TinyVAD(nn.Module):
         self.gru = nn.GRU(CHANNELS, HIDDEN, batch_first=True)
         self.out = nn.Linear(HIDDEN, 1)
 
-    def forward(self, mel: torch.Tensor) -> torch.Tensor:
-        """mel: (batch, rows, 40) in dB. Returns logits (batch, frames), frames = (rows + 1) // 2."""
-        x = (mel - self.mean) / self.std
-        x = x.transpose(1, 2)  # conv1d wants (batch, bands, time)
-        # Left padding only: each output sees the current row and the 2 before it.
-        x = torch.relu(self.conv1(nn.functional.pad(x, (KERNEL - 1, 0))))
-        x = torch.relu(self.conv2(nn.functional.pad(x, (KERNEL - 1, 0))))
-        x, _ = self.gru(x.transpose(1, 2))  # back to (batch, time, channels)
-        return self.out(x).squeeze(-1)
+    def forward(self, mel: torch.Tensor, state=None):
+        """mel: (batch, rows, 40) in dB. Returns (logits (batch, frames), state).
+
+        frames = (rows + 1) // 2. state is everything the model remembers at the
+        end of this chunk, so the next chunk can carry on as if it were one long
+        recording: the last 2 input rows (conv 1 looks back 2), the last 2 conv 1
+        outputs (conv 2 looks back 2), and the GRU's memory. None = a fresh start
+        (zeros, the same as left padding). To chain chunks, give each an even
+        number of rows, so conv 2's step of 2 stays lined up across the joins.
+        """
+        x = ((mel - self.mean) / self.std).transpose(1, 2)  # conv1d wants (batch, bands, time)
+        if state is None:
+            ctx1 = x.new_zeros(x.shape[0], x.shape[1], KERNEL - 1)
+            ctx2 = x.new_zeros(x.shape[0], CHANNELS, KERNEL - 1)
+            memory = None
+        else:
+            ctx1, ctx2, memory = state
+        x = torch.cat([ctx1, x], dim=2)  # the 2 rows before this chunk, then this chunk
+        y = torch.cat([ctx2, torch.relu(self.conv1(x))], dim=2)
+        z = torch.relu(self.conv2(y))
+        h, memory = self.gru(z.transpose(1, 2), memory)  # back to (batch, time, channels)
+        state = (x[:, :, -(KERNEL - 1):], y[:, :, -(KERNEL - 1):], memory)
+        return self.out(h).squeeze(-1), state
 
     def prob(self, mel: torch.Tensor) -> torch.Tensor:
-        return torch.sigmoid(self.forward(mel))
+        """P(speech) per 20 ms for whole recordings, starting fresh."""
+        return torch.sigmoid(self.forward(mel)[0])

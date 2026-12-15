@@ -7,6 +7,10 @@ same scorer against the hand-checked answer key (labels/take_367.json):
   - neural:  the trained model, threshold only, threshold picked on validation
 Take 367 is a Day 12 take: the model never trained on that day.
 
+Then a drift check: every Day 12 take joined end to end (about 18 minutes), run
+straight through without ever resetting, and the share of clearly loud speech it
+catches, minute by minute. If the memory drifts, the late minutes drop.
+
 Run:  uv run python scripts/neural/07_take367.py
 Then: open plots/neural/07_take367.png
 """
@@ -25,6 +29,7 @@ from vad_from_scratch.features import energy_db
 from vad_from_scratch.labels import segments_to_frame_labels
 from vad_from_scratch.score import score
 from vad_from_scratch.segments import frames_to_segments, latency
+from vad_from_scratch.neural.split import DATA
 from vad_from_scratch.neural.vad_neural import load_model, pick_threshold, probabilities
 from vad_from_scratch.vad_classic import adaptive_hysteresis, hangover, min_duration, noise_floor
 
@@ -77,3 +82,38 @@ ax_s.set_xlabel("seconds")
 fig.tight_layout()
 fig.savefig("plots/neural/07_take367.png", dpi=100)
 print("wrote plots/neural/07_take367.png")
+
+# Drift check: all Day 12 takes back to back, run straight through.
+folder = DATA / "takes" / "day-12"
+all_segments = json.loads((folder / "segments.json").read_text())
+parts, part_labels = [], []
+for num, segs in all_segments.items():
+    x = load_audio(str(folder / f"{num}.m4a"))
+    x = x[: len(x) // 320 * 320]  # whole frames, so the joins stay on the 20 ms grid
+    parts.append(x)
+    part_labels.append(segments_to_frame_labels(segs, len(x) // 320))
+long_audio, long_labels = np.concatenate(parts), np.concatenate(part_labels)
+long_energy = energy_db(frame(long_audio))
+long_pred = probabilities(model, long_audio) > threshold
+loud = (long_labels == 1) & (long_energy > -40)  # clearly speech: labelled and loud
+per_min = 3000  # frames in a minute
+# Reference: the same audio in 8 s pieces, memory wiped at each piece (no time to drift).
+piece = 8 * 16000
+fresh_pred = np.concatenate([probabilities(model, long_audio[a:a + piece])
+                             for a in range(0, len(long_audio), piece)])[:len(long_pred)] > threshold
+
+
+def per_minute(pred):
+    return [float(pred[a:a + per_min][loud[a:a + per_min]].mean())
+            for a in range(0, len(loud) - per_min + 1, per_min)]
+
+
+caught, fresh = per_minute(long_pred), per_minute(fresh_pred)
+print(f"\ndrift check: {len(long_audio) / 16000 / 60:.1f} min of Day 12 takes")
+print("loud speech caught per minute, run straight through:", " ".join(f"{c:.0%}" for c in caught))
+print("same audio, memory wiped every 8 s (reference):    ", " ".join(f"{c:.0%}" for c in fresh))
+print(f"average: straight through {np.mean(caught):.0%}, wiped every 8 s {np.mean(fresh):.0%}")
+results["drift_check"] = {"minutes": round(len(long_audio) / 16000 / 60, 1),
+                          "loud_speech_caught_per_minute": [round(c, 3) for c in caught],
+                          "reference_wiped_every_8s": [round(c, 3) for c in fresh]}
+Path("notes/neural/07_take367.json").write_text(json.dumps(results, indent=1))
