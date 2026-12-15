@@ -11,6 +11,8 @@ here is a choice about what it learns:
 Labels come only from the word timings: background never changes them.
 """
 
+import json
+import time
 import wave
 from pathlib import Path
 
@@ -31,6 +33,15 @@ LEVEL_DB = (-40.0, -15.0)  # speech loudness for the scene (RMS over speech, dBF
 #   speech peaks sit ~15 dB above its RMS, so -10 would clip. His takes: ~-28, LibriSpeech: ~-20
 CLIP_JITTER_DB = 3.0  # each clip a little louder or quieter than the scene level
 FLOOR_DB = (-80.0, -60.0)  # the faint hiss under everything
+
+
+def progress(what: str, done: int, total: int, start: float) -> None:
+    """One line that rewrites itself: what, a bar, done/total, %, elapsed and time left."""
+    elapsed = time.time() - start
+    left = elapsed / done * (total - done)
+    bar = "#" * int(30 * done / total)
+    print(f"\r{what} [{bar:<30}] {done}/{total} {done / total:4.0%}  "
+          f"{elapsed:4.0f}s gone, ~{left:4.0f}s left", end="\n" if done == total else "", flush=True)
 
 
 def db_to_amp(db):
@@ -68,9 +79,12 @@ class SceneMaker:
     def __init__(self, subset: str, seed: int):
         self.rng = np.random.default_rng(seed)
         self.recs = {"takes": [], "libri": []}
-        for source, path, segments in recordings(subset):
+        recs = recordings(subset)
+        start = time.time()
+        for k, (source, path, segments) in enumerate(recs):
             if segments:
                 self.recs[source].append((load_audio(path), segments))
+            progress(f"{subset}: loading recordings", k + 1, len(recs), start)
         self.background = {k: musan_files(k, subset) for k in ("noise", "music")}
 
     def clip(self, room_s: float):
@@ -136,3 +150,23 @@ class SceneMaker:
         info = {"background": str(kind), "snr_db": None if kind == "clean" else round(snr, 1),
                 "level_db": round(level, 1), "speech_share": round(float(labels.mean()), 2)}
         return mix, labels, info
+
+
+def build(subset: str, n: int, seed: int, out: Path) -> None:
+    """Make n scenes once and save what training needs: log-mel (n, 799, 40) as
+    float16, labels (n, 400) as int8, and each scene's info. The audio itself is
+    not saved: training never needs it, and it would be 6x bigger."""
+    from vad_from_scratch.neural.logmel import log_mel  # here, not at the top: only build() needs it
+
+    maker = SceneMaker(subset, seed)
+    mels, labels, infos = [], [], []
+    start = time.time()
+    for k in range(n):
+        mix, lab, info = maker.make()
+        mels.append(log_mel(mix).astype(np.float16))
+        labels.append(lab)
+        infos.append(info)
+        progress(f"{subset}: building scenes", k + 1, n, start)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    print(f"{subset}: saving {out} ...", flush=True)
+    np.savez(out, mel=np.stack(mels), labels=np.stack(labels), info=np.array([json.dumps(i) for i in infos]))

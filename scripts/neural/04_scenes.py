@@ -7,10 +7,15 @@ Builds 5 train scenes (fixed seed) and saves, for each one:
 
 Loading every train recording takes a minute or two (about 2,000 files).
 
-Run:  uv run python scripts/neural/04_scenes.py
+Run:  uv run python scripts/neural/04_scenes.py           (5 scenes to check)
+      uv run python scripts/neural/04_scenes.py --build   (the full set: 6,000 train + 600
+                                                           validation, saved to data/scenes/)
 """
 
+import json
 import subprocess
+import sys
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -21,7 +26,19 @@ import numpy as np
 
 from vad_from_scratch.audio import SAMPLE_RATE
 from vad_from_scratch.neural.logmel import log_mel
-from vad_from_scratch.neural.scenes import SCENE_S, SceneMaker
+from vad_from_scratch.neural.scenes import SCENE_S, SceneMaker, build
+
+if "--build" in sys.argv:
+    # Different seeds for train and validation, so their scenes are different draws.
+    for subset, n, seed in (("train", 6000, 1), ("val", 600, 2)):
+        out = Path(f"data/scenes/{subset}.npz")
+        build(subset, n, seed, out)
+        d = np.load(out)
+        kinds = Counter(json.loads(i)["background"] for i in d["info"])
+        print(f"{subset}: mel {d['mel'].shape}, labels {d['labels'].shape}, "
+              f"{d['labels'].mean():.0%} of frames speech, {n * SCENE_S / 3600:.1f} h, "
+              f"{out.stat().st_size / 1e6:.0f} MB; backgrounds {dict(kinds)}")
+    sys.exit()
 
 maker = SceneMaker("train", seed=0)
 print(f"loaded {len(maker.recs['takes'])} takes, {len(maker.recs['libri'])} LibriSpeech clips, "
