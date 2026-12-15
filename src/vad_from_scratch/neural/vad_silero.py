@@ -34,7 +34,6 @@ from vad_from_scratch.labels import segments_to_frame_labels
 CHUNK = 512  # samples per Silero decision at 16 kHz (32 ms)
 CONTEXT = 64  # samples of the previous chunk Silero gets in front of each chunk
 THRESHOLD = 0.5  # Silero's defaults, as shipped
-NEG_THRESHOLD = THRESHOLD - 0.15
 MIN_SILENCE = 100 * SAMPLE_RATE // 1000  # samples
 PAD = 30 * SAMPLE_RATE // 1000  # samples
 
@@ -70,27 +69,36 @@ def probabilities(session: ort.InferenceSession, samples: np.ndarray) -> np.ndar
     return chunks[last_sample // CHUNK]
 
 
-def as_shipped(chunks: np.ndarray, n_samples: int) -> list[tuple[float, float]]:
-    """Silero's VADIterator rules on the chunk probabilities: (start_s, end_s) segments."""
+def shipped_rules(probs: np.ndarray, step: int, n_samples: int, threshold: float = THRESHOLD,
+                  ) -> list[tuple[float, float]]:
+    """Silero's VADIterator rules on any VAD's probabilities, one per `step` samples:
+    (start_s, end_s) segments. Silero itself: step = CHUNK (32 ms), threshold 0.5.
+    The off line is always 0.15 below the on line, as in Silero."""
+    off = threshold - 0.15
     segments, triggered, temp_end, last_end, start = [], False, 0, 0, 0
-    for j, p in enumerate(chunks):
-        current = (j + 1) * CHUNK  # samples heard so far, as VADIterator counts
-        if p >= THRESHOLD and temp_end:
+    for j, p in enumerate(probs):
+        current = (j + 1) * step  # samples heard so far, as VADIterator counts
+        if p >= threshold and temp_end:
             temp_end = 0
-        if p >= THRESHOLD and not triggered:
+        if p >= threshold and not triggered:
             triggered = True
-            start = max(last_end, current - PAD - CHUNK)
+            start = max(last_end, current - PAD - step)
             continue
-        if p < NEG_THRESHOLD and triggered:
+        if p < off and triggered:
             if not temp_end:
                 temp_end = current
             if current - temp_end >= MIN_SILENCE:
-                end = temp_end + PAD - CHUNK
+                end = temp_end + PAD - step
                 segments.append((start, end))
                 triggered, temp_end, last_end = False, 0, end
     if triggered:  # still talking when the audio ends
         segments.append((start, n_samples))
     return [(a / SAMPLE_RATE, b / SAMPLE_RATE) for a, b in segments]
+
+
+def as_shipped(chunks: np.ndarray, n_samples: int) -> list[tuple[float, float]]:
+    """Silero's VADIterator rules on its own chunk probabilities: (start_s, end_s) segments."""
+    return shipped_rules(chunks, CHUNK, n_samples)
 
 
 def decisions(session: ort.InferenceSession, samples: np.ndarray) -> np.ndarray:

@@ -44,3 +44,29 @@ def pick_threshold(model: TinyVAD, val_npz: str | Path = "data/scenes/val.npz") 
     f1s = [frame_f1(p, val["labels"], th) for th in grid]
     best = int(np.argmax(f1s))
     return float(grid[best]), float(f1s[best])
+
+
+def decisions_with_rules(prob: np.ndarray, n_samples: int, threshold: float) -> np.ndarray:
+    """Our P(speech) per 20 ms through Silero's exact shipped rules (on line, off line
+    0.15 lower, 100 ms wait, 30 ms pad): 0/1 per 20 ms frame. Same rules, different
+    model, so a comparison with Silero is model against model."""
+    from vad_from_scratch.labels import segments_to_frame_labels
+    from vad_from_scratch.neural.vad_silero import shipped_rules
+    segments = shipped_rules(prob, FRAME_LEN, n_samples, threshold)
+    return segments_to_frame_labels(segments, n_samples // FRAME_LEN)
+
+
+def pick_threshold_with_rules(model: TinyVAD, val_npz: str | Path = "data/scenes/val.npz") -> tuple[float, float]:
+    """Like pick_threshold, but scoring each threshold with the shipped rules applied,
+    scene by scene: the on line that works best with the rules, picked on validation."""
+    val = np.load(val_npz)
+    with torch.no_grad():
+        p = np.concatenate([model.prob(torch.tensor(val["mel"][a:a + 100], dtype=torch.float32)).numpy()
+                            for a in range(0, len(val["mel"]), 100)])
+    labels = val["labels"]
+    n_samples = labels.shape[1] * FRAME_LEN
+    grid = np.round(np.arange(0.20, 0.96, 0.05), 2)  # the off line (on - 0.15) must stay above 0
+    f1s = [frame_f1(np.stack([decisions_with_rules(q[:labels.shape[1]], n_samples, th) for q in p]),
+                    labels, 0.5) for th in grid]
+    best = int(np.argmax(f1s))
+    return float(grid[best]), float(f1s[best])

@@ -6,6 +6,8 @@ agreed on Dec 15, and nothing is ever tuned on test audio:
     hangover, 250 ms minimum duration)
   - neural:  ours (~19k weights), threshold picked on the validation scenes
   - neural_big: ours (~95k weights), the same, if models/vad_big.pt exists
+  - neural_rules / neural_big_rules: ours through Silero's exact shipped rules
+    (vad_silero.shipped_rules), on line picked on validation with the rules on
   - silero:  v6.3 as shipped (its own VADIterator rules)
   - webrtc:  mode picked on the validation scenes
 
@@ -33,9 +35,9 @@ from vad_from_scratch.neural.scenes import db_to_amp, rms_db
 from vad_from_scratch.neural.split import DATA
 from vad_from_scratch.vad_classic import adaptive_hysteresis, hangover, min_duration, noise_floor
 
-NAMES = ("classic", "neural", "silero", "webrtc")
+NAMES = ("classic", "neural", "neural_rules", "silero", "webrtc")
 if Path("models/vad_big.pt").exists():
-    NAMES = ("classic", "neural", "neural_big", "silero", "webrtc")
+    NAMES = ("classic", "neural", "neural_big", "neural_rules", "neural_big_rules", "silero", "webrtc")
 
 
 def load_vads() -> dict:
@@ -44,6 +46,13 @@ def load_vads() -> dict:
     threshold, _ = vad_neural.pick_threshold(model)
     big = vad_neural.load_model("models/vad_big.pt") if "neural_big" in NAMES else None
     big_threshold = vad_neural.pick_threshold(big)[0] if big else None
+    rules_th = vad_neural.pick_threshold_with_rules(model)[0]
+    big_rules_th = vad_neural.pick_threshold_with_rules(big)[0] if big else None
+    print(f"thresholds picked on validation: neural {threshold}, neural_big {big_threshold}, "
+          f"with rules: {rules_th}, {big_rules_th}", flush=True)
+
+    def with_rules(m, th):
+        return lambda x: vad_neural.decisions_with_rules(vad_neural.probabilities(m, x), len(x), th)
     session = vad_silero.load_model()
     mode = json.loads(Path("notes/neural/08_webrtc_mode.json").read_text())["picked_mode"]
 
@@ -54,6 +63,8 @@ def load_vads() -> dict:
     return {"classic": classic,
             "neural": lambda x: (vad_neural.probabilities(model, x) > threshold).astype(np.int8),
             "neural_big": lambda x: (vad_neural.probabilities(big, x) > big_threshold).astype(np.int8),
+            "neural_rules": with_rules(model, rules_th),
+            "neural_big_rules": with_rules(big, big_rules_th) if big else None,
             "silero": lambda x: vad_silero.decisions(session, x),
             "webrtc": lambda x: vad_webrtc.decisions(x, mode)}
 

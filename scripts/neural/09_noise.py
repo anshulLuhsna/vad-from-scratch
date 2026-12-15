@@ -94,12 +94,12 @@ for k, (name, source, snr) in enumerate(conditions):
     results.append({"background": name, "snr_db": snr, "vads": run(name, source, snr)})
     progress("conditions", k + 1, len(conditions), start)
 
-print(f"\n{'background':10s} {'SNR':>4s}  " + "  ".join(f"{v:>14s}" for v in NAMES))
-print(f"{'':16s}" + "  ".join(f"{'F1':>6s} {'FA/min':>7s}" for _ in NAMES))
+print(f"\n{'background':10s} {'SNR':>4s}  " + "  ".join(f"{v:>16s}" for v in NAMES))
+print(f"{'':16s}" + "  ".join(f"{'F1':>6s} {'FA/min':>9s}" for _ in NAMES))
 for r in results:
     snr = "-" if r["snr_db"] is None else str(r["snr_db"])
     print(f"{r['background']:10s} {snr:>4s}  " + "  ".join(
-        f"{r['vads'][v]['f1']:6.3f} {r['vads'][v]['false_alarms_per_min']:7.2f}" for v in NAMES))
+        f"{r['vads'][v]['f1']:6.3f} {r['vads'][v]['false_alarms_per_min']:9.2f}" for v in NAMES))
 
 # Real noise averaged over the 5 places, per SNR.
 avg = {snr: {v: {m: float(np.mean([r["vads"][v][m] for r in results if r["background"] in places
@@ -120,8 +120,8 @@ print(f"wrote notes/neural/09_noise{SUFFIX}.json")
 clean = results[0]["vads"]
 xs = ["clean"] + [f"{s} dB" for s in SNRS]
 fig, axes = plt.subplots(2, 2, figsize=(12, 7), sharex=True)
-colors = {"classic": "tab:blue", "neural": "tab:orange", "neural_big": "tab:red", "silero": "tab:green",
-          "webrtc": "tab:purple"}
+colors = {"classic": "tab:blue", "neural": "tab:orange", "neural_big": "tab:red", "neural_rules": "tab:brown",
+          "neural_big_rules": "tab:pink", "silero": "tab:green", "webrtc": "tab:purple"}
 for col, (title, get) in enumerate([
         ("white noise", lambda v, s, m: next(r for r in results if r["background"] == "white"
                                               and r["snr_db"] == s)["vads"][v][m]),
