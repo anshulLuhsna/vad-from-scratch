@@ -45,7 +45,7 @@ def evaluate(model: TinyVAD, mel: np.ndarray, labels: np.ndarray) -> tuple[float
             total += loss_fn(logits, y).item()
             probs.append(torch.sigmoid(logits).numpy())
     model.train()
-    return total / labels.size, frame_f1(np.concatenate(probs), labels)
+    return total / labels.size, float(frame_f1(np.concatenate(probs), labels))
 
 
 def train(train_npz: Path, val_npz: Path, out: Path) -> list[dict]:
@@ -86,7 +86,7 @@ def train(train_npz: Path, val_npz: Path, out: Path) -> list[dict]:
         kept = val_f1 > best
         if kept:
             best = val_f1
-            torch.save({"state": model.state_dict(), "epoch": epoch, "val_f1": val_f1}, out)
+            torch.save({"state": model.state_dict(), "epoch": epoch, "val_f1": float(val_f1)}, out)
         print(f"pass {epoch:2d}: train loss {row['train_loss']:.3f} | val loss {val_loss:.3f} | "
               f"val F1 {val_f1:.3f}{'  <- best so far, saved' if kept else ''}")
         out.with_suffix(".log.json").write_text(json.dumps(log, indent=1))
