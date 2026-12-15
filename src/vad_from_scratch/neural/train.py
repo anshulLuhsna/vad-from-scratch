@@ -29,7 +29,7 @@ from torch import nn
 from vad_from_scratch.audio import FRAME_LEN, load_audio
 from vad_from_scratch.labels import segments_to_frame_labels
 from vad_from_scratch.neural.logmel import log_mel
-from vad_from_scratch.neural.model import TinyVAD, band_stats
+from vad_from_scratch.neural.model import SIZES, TinyVAD, band_stats
 from vad_from_scratch.neural.scenes import progress
 from vad_from_scratch.neural.split import DATA, TAKE_DAYS
 
@@ -94,7 +94,7 @@ def evaluate_long(model: TinyVAD, takes) -> float:
     return frame_f1(np.concatenate(probs), np.concatenate(labels))
 
 
-def train(train_npz: Path, val_npz: Path, out: Path) -> list[dict]:
+def train(train_npz: Path, val_npz: Path, out: Path, size: str = "small") -> list[dict]:
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
     tr, va = np.load(train_npz), np.load(val_npz)
@@ -103,7 +103,9 @@ def train(train_npz: Path, val_npz: Path, out: Path) -> list[dict]:
     print("loading the whole Day 13 takes for the drift check ...", flush=True)
     takes = long_takes("val")
 
-    model = TinyVAD(*band_stats(mel))
+    channels, hidden = SIZES[size]
+    model = TinyVAD(*band_stats(mel), channels, hidden)
+    print(f"model '{size}': {sum(p.numel() for p in model.parameters()):,} weights", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
     loss_fn = nn.BCEWithLogitsLoss()  # sigmoid + cross-entropy in one, safer with big logits
 
@@ -142,7 +144,7 @@ def train(train_npz: Path, val_npz: Path, out: Path) -> list[dict]:
         kept = score > best
         if kept:
             best = score
-            torch.save({"state": model.state_dict(), "epoch": epoch, "val_f1": val_f1, "long_f1": long_f1}, out)
+            torch.save({"state": model.state_dict(), "size": size, "epoch": epoch, "val_f1": val_f1, "long_f1": long_f1}, out)
         print(f"pass {epoch:2d}: train loss {row['train_loss']:.3f} | val loss {val_loss:.3f} | "
               f"val F1 {val_f1:.3f} | whole-take F1 {long_f1:.3f}{'  <- best so far, saved' if kept else ''}")
         out.with_suffix(".log.json").write_text(json.dumps(log, indent=1))

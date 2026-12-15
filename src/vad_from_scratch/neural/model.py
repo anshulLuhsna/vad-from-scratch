@@ -18,8 +18,9 @@ from torch import nn
 
 from vad_from_scratch.neural.logmel import N_MELS
 
-CHANNELS = 32  # patterns each conv layer learns
-HIDDEN = 48  # GRU memory size
+CHANNELS = 32  # patterns each conv layer learns (default: the 19k model)
+HIDDEN = 48  # GRU memory size (default: the 19k model)
+SIZES = {"small": (32, 48), "big": (64, 128)}  # (channels, hidden): ~18.8k and ~94.7k weights
 KERNEL = 3  # conv width, in 10 ms rows
 
 
@@ -30,15 +31,16 @@ def band_stats(mel: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 class TinyVAD(nn.Module):
-    def __init__(self, mean: np.ndarray, std: np.ndarray):
+    def __init__(self, mean: np.ndarray, std: np.ndarray, channels: int = CHANNELS, hidden: int = HIDDEN):
         super().__init__()
+        self.channels, self.hidden = channels, hidden
         # Saved with the model, never trained: the same numbers at test time.
         self.register_buffer("mean", torch.tensor(mean, dtype=torch.float32))
         self.register_buffer("std", torch.tensor(std, dtype=torch.float32))
-        self.conv1 = nn.Conv1d(N_MELS, CHANNELS, KERNEL)
-        self.conv2 = nn.Conv1d(CHANNELS, CHANNELS, KERNEL, stride=2)
-        self.gru = nn.GRU(CHANNELS, HIDDEN, batch_first=True)
-        self.out = nn.Linear(HIDDEN, 1)
+        self.conv1 = nn.Conv1d(N_MELS, channels, KERNEL)
+        self.conv2 = nn.Conv1d(channels, channels, KERNEL, stride=2)
+        self.gru = nn.GRU(channels, hidden, batch_first=True)
+        self.out = nn.Linear(hidden, 1)
 
     def forward(self, mel: torch.Tensor, state=None):
         """mel: (batch, rows, 40) in dB. Returns (logits (batch, frames), state).
@@ -53,7 +55,7 @@ class TinyVAD(nn.Module):
         x = ((mel - self.mean) / self.std).transpose(1, 2)  # conv1d wants (batch, bands, time)
         if state is None:
             ctx1 = x.new_zeros(x.shape[0], x.shape[1], KERNEL - 1)
-            ctx2 = x.new_zeros(x.shape[0], CHANNELS, KERNEL - 1)
+            ctx2 = x.new_zeros(x.shape[0], self.channels, KERNEL - 1)
             memory = None
         else:
             ctx1, ctx2, memory = state

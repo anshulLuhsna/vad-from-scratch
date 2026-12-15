@@ -5,11 +5,14 @@ Builds 5 train scenes (30 s each) (fixed seed) and saves, for each one:
   - plots/neural/04_scene_N.wav to listen to: the label strip should be "on"
     exactly while someone is speaking, and "off" in the gaps, even with music.
 
-Loading every train recording takes a minute or two (about 2,000 files).
+Training LibriSpeech speech comes from the decode-once store (audio_store.py):
+32 dev-clean + 251 train-clean-100 speakers. Make it first with --store.
 
-Run:  uv run python scripts/neural/04_scenes.py           (5 scenes to check)
-      uv run python scripts/neural/04_scenes.py --build   (the full set: 1,600 train + 160
-                                                           validation, saved to data/scenes/)
+Run:  uv run python scripts/neural/04_scenes.py --store   (once: decode all training speech, ~12 GB)
+      uv run python scripts/neural/04_scenes.py           (5 scenes to check)
+      uv run python scripts/neural/04_scenes.py --build   (4,800 train scenes = 40 h, to data/scenes/;
+                                                           validation is built only if missing,
+                                                           so it stays the same set as before)
 """
 
 import json
@@ -28,10 +31,18 @@ from vad_from_scratch.audio import SAMPLE_RATE
 from vad_from_scratch.neural.logmel import log_mel
 from vad_from_scratch.neural.scenes import SCENE_S, SceneMaker, build
 
+if "--store" in sys.argv:
+    from vad_from_scratch.neural.audio_store import build_store
+    build_store()
+    sys.exit()
+
 if "--build" in sys.argv:
     # Different seeds for train and validation, so their scenes are different draws.
-    for subset, n, seed in (("train", 1600, 1), ("val", 160, 2)):
+    for subset, n, seed in (("train", 4800, 1), ("val", 160, 2)):
         out = Path(f"data/scenes/{subset}.npz")
+        if subset == "val" and out.exists():
+            print(f"val: keeping {out} (the same validation set every model is picked on)")
+            continue
         build(subset, n, seed, out)
         d = np.load(out)
         kinds = Counter(json.loads(i)["background"] for i in d["info"])

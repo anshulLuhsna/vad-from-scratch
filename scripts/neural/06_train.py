@@ -6,10 +6,12 @@ on the 160 validation scenes and on the whole Day 13 takes run straight through.
 The best pass is saved to models/tiny_vad.pt, every pass's numbers to
 models/tiny_vad.log.json, and the curves to a picture.
 
-Run:  uv run python scripts/neural/06_train.py
-Then: open plots/neural/06_training.png
+Run:  uv run python scripts/neural/06_train.py          (small: ~19k weights -> models/tiny_vad.pt)
+      uv run python scripts/neural/06_train.py big      (big: ~95k weights  -> models/vad_big.pt)
+Then: open plots/neural/06_training.png (or 06_training_big.png)
 """
 
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -19,7 +21,10 @@ import matplotlib.pyplot as plt
 
 from vad_from_scratch.neural.train import train
 
-log = train(Path("data/scenes/train.npz"), Path("data/scenes/val.npz"), Path("models/tiny_vad.pt"))
+SIZE = sys.argv[1] if len(sys.argv) > 1 else "small"
+OUT = {"small": "models/tiny_vad.pt", "big": "models/vad_big.pt"}[SIZE]
+SUFFIX = "" if SIZE == "small" else "_big"
+log = train(Path("data/scenes/train.npz"), Path("data/scenes/val.npz"), Path(OUT), SIZE)
 
 epochs = [r["epoch"] for r in log]
 fig, (ax_l, ax_f) = plt.subplots(1, 2, figsize=(12, 4))
@@ -35,5 +40,5 @@ ax_f.set_ylabel("F1 (threshold 0.5)")
 ax_f.legend()
 fig.tight_layout()
 Path("plots/neural").mkdir(parents=True, exist_ok=True)
-fig.savefig("plots/neural/06_training.png", dpi=100)
-print("wrote plots/neural/06_training.png")
+fig.savefig(f"plots/neural/06_training{SUFFIX}.png", dpi=100)
+print(f"wrote plots/neural/06_training{SUFFIX}.png")

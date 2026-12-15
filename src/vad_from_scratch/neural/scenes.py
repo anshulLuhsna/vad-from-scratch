@@ -81,9 +81,16 @@ def read_window(path: Path, n: int, rng) -> np.ndarray:
 
 class SceneMaker:
     def __init__(self, subset: str, seed: int):
+        """Training reads LibriSpeech from the decode-once store on disk (283
+        speakers, too big for memory: audio_store.py). Validation and test are
+        small, so their recordings are decoded into memory as before."""
         self.rng = np.random.default_rng(seed)
         self.recs = {"takes": [], "libri": []}
         recs = recordings(subset)
+        if subset == "train":
+            from vad_from_scratch.neural.audio_store import open_store
+            recs = [r for r in recs if r[0] == "takes"]
+            self.recs["libri"] = open_store()
         start = time.time()
         for k, (source, path, segments) in enumerate(recs):
             if segments:
@@ -108,7 +115,10 @@ class SceneMaker:
                       len(samples) / SAMPLE_RATE)
             a, b = int(start * SAMPLE_RATE), int(end * SAMPLE_RATE)
             inside = [(s - start, e - start) for s, e in segs[i: j + 1]]
-            return samples[a:b], inside
+            x = samples[a:b]
+            if x.dtype == np.int16:  # from the store on disk: only now read, and turned into -1..1
+                x = x.astype(np.float32) / 32768
+            return x, inside
         return None
 
     def make(self):

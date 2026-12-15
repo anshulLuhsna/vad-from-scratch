@@ -12,13 +12,14 @@ import torch
 
 from vad_from_scratch.audio import FRAME_LEN
 from vad_from_scratch.neural.logmel import N_MELS, log_mel
-from vad_from_scratch.neural.model import TinyVAD
+from vad_from_scratch.neural.model import SIZES, TinyVAD
 from vad_from_scratch.neural.train import frame_f1
 
 
 def load_model(path: str | Path = "models/tiny_vad.pt") -> TinyVAD:
     saved = torch.load(path, weights_only=True)
-    model = TinyVAD(np.zeros(N_MELS), np.ones(N_MELS))  # mean/std get overwritten by the saved ones
+    channels, hidden = SIZES[saved.get("size", "small")]
+    model = TinyVAD(np.zeros(N_MELS), np.ones(N_MELS), channels, hidden)  # mean/std get overwritten by the saved ones
     model.load_state_dict(saved["state"])
     model.eval()
     return model

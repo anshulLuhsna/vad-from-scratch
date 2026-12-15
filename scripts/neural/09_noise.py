@@ -120,7 +120,8 @@ print(f"wrote notes/neural/09_noise{SUFFIX}.json")
 clean = results[0]["vads"]
 xs = ["clean"] + [f"{s} dB" for s in SNRS]
 fig, axes = plt.subplots(2, 2, figsize=(12, 7), sharex=True)
-colors = {"classic": "tab:blue", "neural": "tab:orange", "silero": "tab:green", "webrtc": "tab:purple"}
+colors = {"classic": "tab:blue", "neural": "tab:orange", "neural_big": "tab:red", "silero": "tab:green",
+          "webrtc": "tab:purple"}
 for col, (title, get) in enumerate([
         ("white noise", lambda v, s, m: next(r for r in results if r["background"] == "white"
                                               and r["snr_db"] == s)["vads"][v][m]),

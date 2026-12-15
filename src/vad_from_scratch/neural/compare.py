@@ -4,7 +4,8 @@ Every VAD gets audio in and gives 0/1 per 20 ms frame out, each set up the way
 agreed on Dec 15, and nothing is ever tuned on test audio:
   - classic: Day 13's final design (adaptive floor + hysteresis, 200 ms
     hangover, 250 ms minimum duration)
-  - neural:  ours, threshold picked on the validation scenes
+  - neural:  ours (~19k weights), threshold picked on the validation scenes
+  - neural_big: ours (~95k weights), the same, if models/vad_big.pt exists
   - silero:  v6.3 as shipped (its own VADIterator rules)
   - webrtc:  mode picked on the validation scenes
 
@@ -33,12 +34,16 @@ from vad_from_scratch.neural.split import DATA
 from vad_from_scratch.vad_classic import adaptive_hysteresis, hangover, min_duration, noise_floor
 
 NAMES = ("classic", "neural", "silero", "webrtc")
+if Path("models/vad_big.pt").exists():
+    NAMES = ("classic", "neural", "neural_big", "silero", "webrtc")
 
 
 def load_vads() -> dict:
     """name -> function(samples) -> 0/1 per 20 ms frame."""
     model = vad_neural.load_model()
     threshold, _ = vad_neural.pick_threshold(model)
+    big = vad_neural.load_model("models/vad_big.pt") if "neural_big" in NAMES else None
+    big_threshold = vad_neural.pick_threshold(big)[0] if big else None
     session = vad_silero.load_model()
     mode = json.loads(Path("notes/neural/08_webrtc_mode.json").read_text())["picked_mode"]
 
@@ -48,6 +53,7 @@ def load_vads() -> dict:
 
     return {"classic": classic,
             "neural": lambda x: (vad_neural.probabilities(model, x) > threshold).astype(np.int8),
+            "neural_big": lambda x: (vad_neural.probabilities(big, x) > big_threshold).astype(np.int8),
             "silero": lambda x: vad_silero.decisions(session, x),
             "webrtc": lambda x: vad_webrtc.decisions(x, mode)}
 
